@@ -1,0 +1,8 @@
+# Build outputs & signing secrets (APK is distributed via GitHub Releases)
+android-app/build/
+android-app/*.keystore
+*.apk
+*.idsig
+node_modules/
+.DS_Store
+Thumbs.db
