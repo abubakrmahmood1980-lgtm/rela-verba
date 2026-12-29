@@ -73,7 +73,8 @@ window.addEventListener('beforeinstallprompt', e => {
 const isStandaloneMode = () =>
   window.matchMedia('(display-mode: standalone)').matches ||
   window.navigator.standalone === true ||
-  location.hostname === 'rela-verba.local';
+  location.hostname === 'rela-verba.local' ||
+  new URLSearchParams(location.search).get('mode') === 'mobile-win';
 
 const isIOSDevice = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 

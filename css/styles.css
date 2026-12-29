@@ -1142,6 +1142,25 @@ html, body {
   border: 1px solid rgba(255,255,255,0.18);
 }
 
+@media (max-width: 520px) {
+  .topbar {
+    height: auto;
+    min-height: 58px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .topbar-title-group span { display: none; }
+  .topbar-title-group h2 { font-size: 0.96rem; }
+  .lang-btn { padding: 4px 8px; font-size: 0.72rem; }
+  .icon-btn { width: 34px; height: 34px; }
+  .install-banner { margin: 12px 12px 0; padding: 11px 13px; }
+  .card { padding: 15px; border-radius: 16px; }
+  .smartboard-stage { padding: 18px 15px; min-height: 300px; }
+  .sb-title { font-size: 1.2rem; }
+  .flashcard-scene { height: 295px; }
+  .welcome-card { padding: 28px 20px 24px; }
+}
+
 /* ==========================================================================
    WELCOME & ACTIVATION GATE SCREEN (FIRST SCREEN OF RELA)
    ========================================================================== */
