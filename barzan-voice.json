@@ -1,7 +1,7 @@
 {
-  "voiceId": "barzan-local-f5tts-v1",
-  "displayName": "Barzan Real Cloned Voice (100% Free Local F5-TTS)",
-  "type": "cloned-free-offline",
-  "model": "F5TTS_v1_Base",
+  "voiceId": "barzan-omnivoice-v1",
+  "displayName": "Barzan Authentic Male Voice (Local OmniVoice)",
+  "type": "cloned-omnivoice-offline",
+  "model": "k2-fsa/OmniVoice",
   "source": "Barzan Sound/Barzan 3.mp4"
 }

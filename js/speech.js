@@ -11,9 +11,9 @@ class BarzanSpeechEngine {
     this.manifestReady = false;
     this.manifestPromise = null;
     this.voiceMeta = {
-      voiceId: 'barzan-local-f5tts-v1',
-      displayName: 'Barzan Real Cloned Voice (RELA Offline)',
-      model: 'F5TTS_v1_Base',
+      voiceId: 'barzan-omnivoice-v1',
+      displayName: 'Barzan Real Cloned Voice (OmniVoice Offline)',
+      model: 'k2-fsa/OmniVoice',
       liveSynthesis: false,
     };
 
@@ -21,7 +21,11 @@ class BarzanSpeechEngine {
       this.manifestPromise = fetch('./media-barzan/manifest.json')
         .then(r => (r.ok ? r.json() : {}))
         .then(map => {
-          Object.entries(map || {}).forEach(([txt, url]) => this.urlCache.set(txt.trim(), url));
+          Object.entries(map || {}).forEach(([txt, url]) => {
+            const norm = txt.replace(/\s+/g, ' ').trim();
+            this.urlCache.set(txt.trim(), url);
+            this.urlCache.set(norm, url);
+          });
           this.manifestReady = true;
         })
         .catch(() => { this.manifestReady = true; });
@@ -66,7 +70,7 @@ class BarzanSpeechEngine {
       if (!this.manifestReady && this.manifestPromise) {
         await this.manifestPromise;
       }
-      let audioUrl = this.urlCache.get(cacheKey);
+      let audioUrl = this.urlCache.get(cacheKey) || this.urlCache.get(cacheKey.replace(/\s+/g, ' ').trim());
       const isLocalServer = typeof location !== 'undefined' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost');
       if (!audioUrl && isLocalServer) {
         if (onLoading) onLoading(true);
@@ -133,9 +137,16 @@ class BarzanSpeechEngine {
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'en-GB';
     utter.rate = rate;
-    utter.pitch = 0.88;
+    utter.pitch = 0.82;
     const voices = window.speechSynthesis.getVoices() || [];
-    const pick = voices.find(v => /en-GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+    // Strictly prefer MALE English voices — never pick female voices (Hazel/Zira/Samantha/Susan) if a male voice exists!
+    const malePattern = /\b(david|george|daniel|mark|ryan|guy|james|oliver|arthur|alex|male)\b/i;
+    const femalePattern = /\b(hazel|zira|susan|samantha|victoria|karen|libby|sonia|aria|jenny|female)\b/i;
+    const pick =
+      voices.find(v => /^en-GB/i.test(v.lang) && malePattern.test(v.name)) ||
+      voices.find(v => /^en/i.test(v.lang) && malePattern.test(v.name)) ||
+      voices.find(v => /^en/i.test(v.lang) && !femalePattern.test(v.name)) ||
+      voices.find(v => /^en/i.test(v.lang));
     if (pick) utter.voice = pick;
     utter.onstart = () => { this.isSpeaking = true; if (onStart) onStart(); };
     utter.onend = () => { this.isSpeaking = false; if (onEnd) onEnd(); };

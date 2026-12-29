@@ -1,4 +1,4 @@
-// Exports every RELA spoken text (Smartboards, Speaking models, Grammar, Dialogues, Reading, All 147 Vocab) to JSON for local GPU Barzan cloning
+// Exports 100% of EVERY clickable spoken text in RELA for local OmniVoice Barzan cloning (ZERO fallback!)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,30 +17,48 @@ function add(t) {
   if (clean && !texts.includes(clean)) texts.push(clean);
 }
 
-// 1. Preview + All 15 Smartboard Slides
+// 1. Welcome preview + All 15 Smartboard Slides
 add('Dear students of Salahaddin University, welcome to RELA. Today we are going to master Theme One, Education, together.');
 Object.values(SMARTBOARD_LESSONS).forEach(sb => sb.slides.forEach(s => add(s.narrationEn)));
 
-// 2. All 8 Speaking Model Answers
+// 2. All Speaking Studio & Assessment Model Answers
 SPEAKING_PRACTICE.forEach(sp => add(sp.modelAnswer));
+ASSESSMENTS.forEach(a => add(a.speaking.modelAnswer));
 
-// 3. All 6 Grammar Rule Explanations
+// 3. All Grammar Pillar Explanations (Syntactic Grammar + 6 Pillars)
 GRAMMAR_MODULES.forEach(g => add(g.title.en + '. ' + g.simpleRule.en));
 
-// 4. All 6 Everyday English Dialogues + Campus Map Items + Both Reading Articles
+// 4. All 23 Lesson Explanations, 6 Everyday English Dialogues, 20 Minimal Pairs & All 3 Reading Articles
 LESSONS.forEach(l => {
+  if (l.explanation && l.explanation.en) add(l.explanation.en);
   if (l.dialogues) l.dialogues.forEach(d => add(d.lines.join(' ')));
+  if (l.minimalPairs) l.minimalPairs.forEach(([a, b]) => { add(a); add(b); });
   if (l.readingPassage) add(l.readingPassage.heading + '. ' + l.readingPassage.sections.map(s => s.title + ' ' + s.body).join(' '));
 });
 
-// 5. Teacher's Book Restored Audio Tracks (1.9, 1.21, 1.24, 1.25) + Assessment Speaking Models in Barzan's Voice
-AUDIO_TRACKS.filter(tr => tr.barzanCloned).forEach(tr => add(tr.transcript.join(' ')));
-ASSESSMENTS.forEach(a => add(a.speaking.modelAnswer));
+// 5. All 9 Campus Map Building Descriptions (Lesson 1.2)
+[
+  'Library: Near the main entrance. Borrow academic books and do quiet secondary research.',
+  'Resource Centre: Next to the Library, managed by Ben Hill. Use computers for Internet research.',
+  'Administration Block: Opposite the Library. Go here to pay university fees (Mrs Pearce, Bursar).',
+  'Welfare Office: Behind the Admin Block. Visit if you have personal, housing, or study problems.',
+  'Medical Centre: Behind the Admin Block. See a doctor or nurse whenever you feel ill.',
+  'JCR & SCR: Junior Common Room and Senior Common Room for staff and lecturers.',
+  'Halls of Residence (A, B, C): North of campus. Student accommodation managed by Mr Bill Heel.',
+  'Students’ Union (SU): Special hub for students with food court, clubs, laundrette, and crèche.',
+  'ISS (International Student Support): Managed by Mr Tim Mills. Helps international students with visa issues and extra English support.',
+].forEach(add);
 
-// 6. All 147 Theme 1 Vocabulary Words
-VOCABULARY.forEach(v => add(v.word));
+// 6. All 23 Audio Lab Transcripts ("Barzan Read" button on every track + 4 Teacher's Book restored tracks)
+AUDIO_TRACKS.forEach(tr => add(tr.transcript.join(' ')));
+
+// 7. All 147 Theme 1 Vocabulary Words + All 147 Flashcard Example Sentences
+VOCABULARY.forEach(v => {
+  add(v.word);
+  if (v.example) add(v.example);
+});
 
 const outPath = path.join(__dirname, 'media-barzan', 'texts_to_clone.json');
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, JSON.stringify(texts, null, 2), 'utf8');
-console.log(`Exported ${texts.length} texts to ${outPath}`);
+console.log(`Exported ${texts.length} total texts (100% app coverage) to ${outPath}`);

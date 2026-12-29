@@ -127,7 +127,7 @@ export function renderSmartboardStudio(root, state, actions) {
   const testBtn = root.querySelector('#testBarzanStudioBtn');
   if (testBtn) {
     testBtn.addEventListener('click', () => {
-      barzanSpeech.speak('Dear students of Salahaddin University, welcome to RELA Verba. Today we are going to master Theme One, Education, together.');
+      barzanSpeech.speak('Dear students of Salahaddin University, welcome to RELA. Today we are going to master Theme One, Education, together.');
     });
   }
 }
