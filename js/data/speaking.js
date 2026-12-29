@@ -1,4 +1,4 @@
-// RELA / Verba — Enhanced Speaking Studio (Beyond-the-Book Practice)
+// RELA — Enhanced Speaking Studio (Beyond-the-Book Practice)
 // Categories: Daily Campus Scenarios, Quick Response Drills, Roleplay, Short Conversations
 
 export const SPEAKING_PRACTICE = [

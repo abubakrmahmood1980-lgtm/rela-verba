@@ -1,4 +1,4 @@
-// RELA / Verba — All 19 Authentic Textbook MP3 Audio Tracks (1.1 – 1.20)
+// RELA — All 19 Authentic Textbook MP3 Audio Tracks (1.1 – 1.20)
 // Includes exact verified transcripts, Kurdish Sorani & Arabic translations, and First-Attempt Check Questions
 
 export const AUDIO_TRACKS = [

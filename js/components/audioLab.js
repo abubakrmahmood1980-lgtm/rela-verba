@@ -1,4 +1,4 @@
-// RELA / Verba — Audio & Listening Lab (All 19 Authentic MP3 Tracks + Speed + Repeat + Unlock-After-First-Attempt Transcript)
+// RELA — Audio & Listening Lab (All 19 Authentic MP3 Tracks + Speed + Repeat + Unlock-After-First-Attempt Transcript)
 
 import { icon } from './logo.js';
 import { t, pick } from '../i18n.js';

@@ -1142,6 +1142,158 @@ html, body {
   border: 1px solid rgba(255,255,255,0.18);
 }
 
+/* ==========================================================================
+   WELCOME & ACTIVATION GATE SCREEN (FIRST SCREEN OF RELA)
+   ========================================================================== */
+.welcome-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(200, 16, 46, 0.24), transparent 46%),
+    radial-gradient(circle at 82% 84%, rgba(212, 175, 55, 0.16), transparent 48%),
+    linear-gradient(155deg, #001442 0%, #012169 52%, #0c2f80 100%);
+}
+
+.welcome-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(28deg, transparent 47%, rgba(255,255,255,0.045) 47%, rgba(255,255,255,0.045) 53%, transparent 53%),
+    linear-gradient(-28deg, transparent 47%, rgba(200,16,46,0.08) 47%, rgba(200,16,46,0.08) 53%, transparent 53%);
+  pointer-events: none;
+}
+
+.welcome-lang-bar {
+  position: absolute;
+  top: calc(18px + env(safe-area-inset-top, 0px));
+  inset-inline-end: 20px;
+  z-index: 5;
+}
+
+.welcome-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255, 255, 255, 0.97);
+  color: #0f172a;
+  border-radius: 28px;
+  padding: 36px 28px 30px;
+  box-shadow: 0 28px 68px rgba(0, 10, 40, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .welcome-card {
+  background: rgba(17, 30, 56, 0.96);
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.welcome-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.welcome-logo-badge {
+  filter: drop-shadow(0 12px 24px rgba(1, 33, 105, 0.32));
+  margin-bottom: 10px;
+}
+
+.welcome-app-name {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--uk-navy);
+  margin: 0;
+}
+
+[data-theme="dark"] .welcome-app-name {
+  color: #ffffff;
+}
+
+.welcome-word {
+  margin: 6px 0 4px;
+  font-size: 1.48rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--uk-navy), var(--uk-red), var(--uk-navy));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  animation: welcomeFloat 2.8s ease-in-out infinite, welcomeShimmer 4.5s linear infinite;
+}
+
+[data-theme="dark"] .welcome-word {
+  background: linear-gradient(90deg, #93c5fd, #ff6b81, #fde68a, #93c5fd);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@keyframes welcomeFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.03); }
+}
+
+@keyframes welcomeShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.welcome-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.welcome-field label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+
+.welcome-field input {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 13px;
+  border: 1.8px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.98rem;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.welcome-field input:focus {
+  outline: none;
+  border-color: var(--uk-navy);
+  box-shadow: 0 0 0 4px rgba(1, 33, 105, 0.12);
+}
+
+.welcome-error {
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

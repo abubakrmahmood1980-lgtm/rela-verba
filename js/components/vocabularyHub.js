@@ -1,4 +1,4 @@
-// RELA / Verba — Complete Trilingual Vocabulary Hub & Word Sound Reader (147 Theme 1 Words)
+// RELA — Complete Trilingual Vocabulary Hub & Word Sound Reader (147 Theme 1 Words)
 
 import { icon } from './logo.js';
 import { t } from '../i18n.js';

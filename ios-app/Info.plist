@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleDisplayName</key>
-    <string>RELA / Verba</string>
+    <string>RELA</string>
     <key>CFBundleIdentifier</key>
     <string>edu.su.relaverba</string>
     <key>CFBundleShortVersionString</key>

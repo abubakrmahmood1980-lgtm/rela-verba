@@ -1,4 +1,4 @@
-// RELA / Verba — Barzan Studio Voice Engine (Gemini 3.8 Flash TTS + Disk Cache)
+// RELA — Barzan Studio Voice Engine (Gemini 3.8 Flash TTS + Disk Cache)
 // + Student Voice Recorder (MediaRecorder + Web Speech Recognition + Clarity/Completeness Feedback)
 
 class BarzanSpeechEngine {
@@ -11,7 +11,7 @@ class BarzanSpeechEngine {
     this.manifestReady = false;
     this.voiceMeta = {
       voiceId: 'voice_5z0wkahvh193',
-      displayName: 'Barzan Academic Voice (RELA / Verba)',
+      displayName: 'Barzan Academic Voice (RELA)',
       model: 'gemini-3.8-flash-tts',
       liveSynthesis: true,
     };

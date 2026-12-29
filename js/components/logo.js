@@ -1,8 +1,8 @@
-// RELA / Verba — Union Jack Inspired Academic Logo & Vector Icon Library
+// RELA — Union Jack Inspired Academic Logo & Vector Icon Library
 
 export function renderRelaLogo(size = 46) {
   return `
-    <svg width="${size}" height="${size}" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="RELA / Verba Logo" style="flex-shrink:0;">
+    <svg width="${size}" height="${size}" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="RELA Logo" style="flex-shrink:0;">
       <defs>
         <linearGradient id="ukNavyGrad" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#012169"/>

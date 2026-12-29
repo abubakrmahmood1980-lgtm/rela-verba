@@ -1,4 +1,4 @@
-// RELA / Verba — Extra Practice Pre-Exam Consolidation Packs
+// RELA — Extra Practice Pre-Exam Consolidation Packs
 
 import { icon } from './logo.js';
 import { t, pick } from '../i18n.js';

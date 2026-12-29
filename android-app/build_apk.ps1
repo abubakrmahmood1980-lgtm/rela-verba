@@ -9,7 +9,7 @@ $andDir  = $PSScriptRoot
 $build   = "$andDir\build"
 $resDir  = "$andDir\res"
 $assets  = "$build\assets\www"
-$outApk  = "$appRoot\RELA-Verba-Android.apk"
+$outApk  = "$appRoot\RELA-Android.apk"
 
 Remove-Item -Recurse -Force $build -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path "$resDir\mipmap-xxxhdpi", "$resDir\mipmap-xxhdpi", "$build\compiled", "$build\gen", "$build\classes", "$build\dex", $assets | Out-Null

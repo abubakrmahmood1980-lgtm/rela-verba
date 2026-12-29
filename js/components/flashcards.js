@@ -1,4 +1,4 @@
-// RELA / Verba — Interactive 3D Flip Flashcards with Spaced Repetition & Pronunciation
+// RELA — Interactive 3D Flip Flashcards with Spaced Repetition & Pronunciation
 
 import { icon } from './logo.js';
 import { VOCABULARY } from '../data/vocabulary.js';

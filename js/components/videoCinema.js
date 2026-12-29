@@ -1,4 +1,4 @@
-// RELA / Verba — Smartboard Lectures & Official DVD Cinema (with Off / Kurdish Sorani / Arabic Subtitles)
+// RELA — Smartboard Lectures & Official DVD Cinema (with Off / Kurdish Sorani / Arabic Subtitles)
 // Note: Raw reference files from Barzan Sound are NOT shown in the UI — Barzan's extracted voice tone powers all TTS narration directly!
 
 import { icon } from './logo.js';

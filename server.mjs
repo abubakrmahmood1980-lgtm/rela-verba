@@ -222,7 +222,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       status: 'ok',
-      app: 'RELA / Verba',
+      app: 'RELA',
       university: 'Salahaddin University-Erbil',
       barzanVoice: { voiceId: cfg.voiceId, displayName: cfg.displayName, type: cfg.type, ready: Boolean(process.env.GEMINI_API_KEY) },
     }));

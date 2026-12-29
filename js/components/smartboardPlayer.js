@@ -1,4 +1,4 @@
-// RELA / Verba — Motion-Graphics Interactive Smartboard Player
+// RELA — Motion-Graphics Interactive Smartboard Player
 // Explains lessons in English (Barzan Voice Profile) with strictly exclusive subtitles: Off | Kurdish Sorani | Arabic
 
 import { icon } from './logo.js';

@@ -1,7 +1,7 @@
 {
-  "name": "RELA / Verba — Salahaddin University English",
-  "short_name": "RELA / Verba",
-  "description": "Interactive Trilingual General English App (Theme 1: Education) for First-Year Students at Salahaddin University-Erbil.",
+  "name": "RELA — Salahaddin University English",
+  "short_name": "RELA",
+  "description": "RELA — Interactive Trilingual General English App (Theme 1: Education) for First-Year Students at Salahaddin University-Erbil.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

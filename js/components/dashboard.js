@@ -1,4 +1,4 @@
-// RELA / Verba — Salahaddin University Student Dashboard
+// RELA — Salahaddin University Student Dashboard
 
 import { icon, renderRelaLogo } from './logo.js';
 import { t, UI_STRINGS } from '../i18n.js';
@@ -30,7 +30,7 @@ export function renderDashboard(root, state, actions) {
             ${icon('award', 15)} ${t('appTagline', lang)}
           </div>
           <h1>
-            ${lang === 'ku' ? 'بەخێربێیت بۆ RELA / Verba' : lang === 'ar' ? 'مرحباً بك في RELA / Verba' : 'Welcome to RELA / Verba'}
+            ${lang === 'ku' ? 'بەخێربێیت بۆ RELA' : lang === 'ar' ? 'مرحباً بك في RELA' : 'Welcome to RELA'}
           </h1>
           <p>
             ${lang === 'ku'

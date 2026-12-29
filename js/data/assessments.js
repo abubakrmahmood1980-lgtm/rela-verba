@@ -1,4 +1,4 @@
-// RELA / Verba — Multi-Version Assessment System (Versions A, B, C)
+// RELA — Multi-Version Assessment System (Versions A, B, C)
 // STRICT REQUIREMENTS:
 // - 4 Skills ONLY: Listening (25 pts) + Speaking (25 pts) + Reading (25 pts) + Writing (25 pts) = 100 pts (100%)
 // - NO Pronunciation section!

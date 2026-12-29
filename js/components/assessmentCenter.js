@@ -1,4 +1,4 @@
-// RELA / Verba — Multi-Version Assessment Center (Versions A, B, C)
+// RELA — Multi-Version Assessment Center (Versions A, B, C)
 // STRICT DESIGN:
 // - 4 Skills ONLY: Listening (25) + Speaking (25) + Reading (25) + Writing (25) = 100%
 // - NO Pronunciation section!
@@ -420,7 +420,7 @@ export function renderAssessmentCenter(root, state, actions) {
         ${res.passed ? `
           <div class="certificate-box">
             <div style="display:flex;justify-content:center;margin-bottom:10px;">${renderRelaLogo(66)}</div>
-            <div style="font-size:0.82rem;letter-spacing:0.14em;text-transform:uppercase;color:#012169;font-weight:800;">Salahaddin University-Erbil • RELA / Verba</div>
+            <div style="font-size:0.82rem;letter-spacing:0.14em;text-transform:uppercase;color:#012169;font-weight:800;">Salahaddin University-Erbil • RELA</div>
             <h2 style="font-family:var(--font-display);font-size:1.8rem;margin:8px 0;color:#C8102E;">Certificate of Achievement</h2>
             <p style="margin:6px 0;color:#334155;">This certifies that</p>
             <div style="font-size:1.55rem;font-weight:800;color:#012169;margin:6px 0;">${studentName}</div>

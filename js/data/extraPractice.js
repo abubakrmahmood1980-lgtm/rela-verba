@@ -1,4 +1,4 @@
-// RELA / Verba — Extra Practice Consolidation Packs (Pre-Exam Drills per Skill Unit)
+// RELA — Extra Practice Consolidation Packs (Pre-Exam Drills per Skill Unit)
 
 export const EXTRA_PRACTICE = [
   {

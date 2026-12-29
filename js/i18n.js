@@ -1,4 +1,4 @@
-// RELA / Verba — Full Trilingual Interface Dictionary (English, Kurdish Sorani, Arabic)
+// RELA — Full Trilingual Interface Dictionary (English, Kurdish Sorani, Arabic)
 
 export const UI_STRINGS = {
   appTagline: {

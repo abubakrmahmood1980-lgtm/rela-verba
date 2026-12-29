@@ -1,4 +1,4 @@
-// RELA / Verba — Exact Textbook Mirror (Theme 1: Education, Pages 4–39)
+// RELA — Exact Textbook Mirror (Theme 1: Education, Pages 4–39)
 
 import { icon } from './logo.js';
 import { t, pick } from '../i18n.js';
@@ -407,7 +407,7 @@ export function renderCoursebook(root, state, actions) {
       const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'Personal_Statement_RELA_Verba.txt';
+      a.download = 'Personal_Statement_RELA.txt';
       a.click();
     });
   }

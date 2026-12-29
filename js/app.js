@@ -1,4 +1,4 @@
-// RELA / Verba — Main SPA Shell, Router, State Persistence & Floating Quick 3-Language Dictionary
+// RELA — Main SPA Shell, Router, State Persistence & Floating Quick 3-Language Dictionary
 
 import { renderRelaLogo, icon } from './components/logo.js';
 import { t } from './i18n.js';
@@ -17,15 +17,18 @@ import { renderFlashcards } from './components/flashcards.js';
 import { renderExtraPractice } from './components/extraPracticeView.js';
 import { renderAssessmentCenter } from './components/assessmentCenter.js';
 
-const STORAGE_KEY = 'rela_verba_su_state_v1';
+const STORAGE_KEY = 'rela_su_state_v2';
+const VALID_ACTIVATION_CODES = ['1234'];
 
 const defaultState = {
+  authenticated: false,
   lang: 'en', // 'en' | 'ku' | 'ar'
   theme: 'light',
   fontSize: 'md',
   route: 'dashboard',
   subtitleMode: 'ku', // strictly 'off' | 'ku' | 'ar'
   studentName: '',
+  activationCode: '',
   collegeIdx: 0,
   xp: 0,
   activeLessonCode: 'Intro',
@@ -257,10 +260,112 @@ const NAV_GROUPS = [
   },
 ];
 
+function renderWelcomeScreen(appEl) {
+  const lang = state.lang;
+  let errorMsg = '';
+
+  function drawWelcome() {
+    appEl.innerHTML = `
+      <div class="uk-ribbon"></div>
+      <div class="welcome-screen">
+        <div class="welcome-lang-bar">
+          <div class="lang-switcher" role="group" aria-label="Language Switcher" style="background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.25);">
+            <button class="lang-btn ${lang === 'en' ? 'active' : ''}" style="${lang !== 'en' ? 'color:#fff;' : ''}" data-w-lang="en">EN</button>
+            <button class="lang-btn ${lang === 'ku' ? 'active' : ''}" style="${lang !== 'ku' ? 'color:#fff;' : ''}" data-w-lang="ku">کوردی</button>
+            <button class="lang-btn ${lang === 'ar' ? 'active' : ''}" style="${lang !== 'ar' ? 'color:#fff;' : ''}" data-w-lang="ar">عربي</button>
+          </div>
+        </div>
+
+        <div class="welcome-card">
+          <div class="welcome-logo-wrap">
+            <div class="welcome-logo-badge">${renderRelaLogo(104)}</div>
+            <h1 class="welcome-app-name">RELA</h1>
+            <div class="welcome-word">Welcome</div>
+            <p style="margin:2px 0 0;font-size:0.82rem;color:var(--text-muted);">${t('appTagline', lang)}</p>
+          </div>
+
+          <form class="welcome-form" id="welcomeLoginForm" autocomplete="off">
+            <div class="welcome-field">
+              <label for="welcomeUserName">User Name</label>
+              <input
+                id="welcomeUserName"
+                type="text"
+                value="${state.studentName || ''}"
+                placeholder="${lang === 'ku' ? 'ناوەکەت بنووسە...' : lang === 'ar' ? 'أدخل اسم المستخدم...' : 'Enter your User Name...'}"
+                required
+              />
+            </div>
+
+            <div class="welcome-field">
+              <label for="welcomeActivationCode">Activation Code</label>
+              <input
+                id="welcomeActivationCode"
+                type="password"
+                inputmode="numeric"
+                value="${state.activationCode || ''}"
+                placeholder="${lang === 'ku' ? 'کۆدی چالاککردن (تاقیکردنەوە: 1234)' : lang === 'ar' ? 'رمز التفعيل (التجريبي: 1234)' : 'Enter Activation Code (Test: 1234)'}"
+                required
+              />
+            </div>
+
+            ${errorMsg ? `<div class="welcome-error">${errorMsg}</div>` : ''}
+
+            <button type="submit" class="btn btn-crimson btn-lg" style="width:100%;margin-top:4px;">
+              ${icon('arrowRight', 18)}
+              ${lang === 'ku' ? 'چوونەژوورەوە' : lang === 'ar' ? 'تسجيل الدخول' : 'Sign In'}
+            </button>
+          </form>
+        </div>
+      </div>
+    `;
+
+    appEl.querySelectorAll('[data-w-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.wLang;
+        saveState();
+        applyDocumentPrefs();
+        renderWelcomeScreen(appEl);
+      });
+    });
+
+    appEl.querySelector('#welcomeLoginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const userName = (appEl.querySelector('#welcomeUserName').value || '').trim();
+      const code = (appEl.querySelector('#welcomeActivationCode').value || '').trim();
+
+      if (!userName) {
+        errorMsg = lang === 'ku' ? 'تکایە ناوی بەکارهێنەر (User Name) بنووسە.' : lang === 'ar' ? 'يرجى إدخال اسم المستخدم.' : 'Please enter your User Name.';
+        drawWelcome();
+        return;
+      }
+      if (!VALID_ACTIVATION_CODES.includes(code)) {
+        errorMsg = lang === 'ku' ? 'کۆدی چالاککردن هەڵەیە! بۆ قۆناغی تاقیکردنەوە ژمارە 1234 بەکاربهێنە.' : lang === 'ar' ? 'رمز التفعيل غير صحيح! استخدم 1234 لمرحلة التجربة.' : 'Invalid Activation Code! Use 1234 during the testing phase.';
+        drawWelcome();
+        return;
+      }
+
+      state.studentName = userName;
+      state.activationCode = code;
+      state.authenticated = true;
+      state.route = 'dashboard';
+      saveState();
+      renderApp();
+    });
+  }
+
+  drawWelcome();
+}
+
 function renderApp() {
   applyDocumentPrefs();
   const lang = state.lang;
   const appEl = document.getElementById('app');
+
+  if (!state.authenticated) {
+    renderWelcomeScreen(appEl);
+    return;
+  }
+
   const progressPct = Math.round((state.completedLessons.length / LESSONS.length) * 100);
 
   const activeNavMeta = NAV_GROUPS.flatMap(g => g.items).find(i => i.id === state.route) || NAV_GROUPS[0].items[0];
@@ -273,7 +378,7 @@ function renderApp() {
         <div class="sidebar-brand">
           ${renderRelaLogo(46)}
           <div class="sidebar-brand-text">
-            <h1>RELA <span class="verba-tag">/ Verba</span></h1>
+            <h1>RELA</h1>
             <p>${lang === 'ku' ? 'زانکۆی سەلاحەدین - قۆناغی یەکەم' : lang === 'ar' ? 'جامعة صلاح الدين - المرحلة ١' : 'Salahaddin University • Year 1'}</p>
           </div>
         </div>
@@ -299,6 +404,9 @@ function renderApp() {
           <div class="sidebar-progress-bar">
             <div class="sidebar-progress-fill" style="width:${progressPct}%;"></div>
           </div>
+          <button class="btn btn-sm" id="logoutBtn" style="width:100%;margin-top:10px;background:rgba(255,255,255,0.12);color:#fff;font-size:0.78rem;">
+            ${lang === 'ku' ? 'چوونەدەرەوە' : lang === 'ar' ? 'تسجيل الخروج' : 'Sign Out'} (${state.studentName || 'Student'})
+          </button>
         </div>
       </aside>
 
@@ -333,17 +441,17 @@ function renderApp() {
   const pageRoot = appEl.querySelector('#pageContent');
   if (!isStandaloneMode() && !installBannerDismissed) {
     const ios = isIOSDevice();
-    const apkUrl = 'https://github.com/abubakrmahmood1980-lgtm/rela-verba/releases/latest/download/RELA-Verba-Android.apk';
+    const apkUrl = 'https://github.com/abubakrmahmood1980-lgtm/rela-verba/releases/latest/download/RELA-Android.apk';
     const banner = document.createElement('div');
     banner.className = 'install-banner';
     banner.innerHTML = `
       <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;">
-        <img src="./icons/icon-192.png" alt="RELA / Verba" style="width:42px;height:42px;border-radius:10px;border:1.5px solid #fff;" />
+        <img src="./icons/icon-192.png" alt="RELA" style="width:42px;height:42px;border-radius:10px;border:1.5px solid #fff;" />
         <div>
           <strong style="display:block;font-size:0.94rem;">
             ${ios
-              ? (lang === 'ku' ? 'دابەزاندنی RELA / Verba بۆ ئایفۆن و ئایپاد (iOS)' : lang === 'ar' ? 'ثبّت RELA / Verba على آيفون وآيباد (iOS)' : 'Install RELA / Verba on iPhone & iPad (iOS)')
-              : (lang === 'ku' ? 'ئەپڵیکەیشنی مۆبایل بۆ ئەندرۆید و ئایفۆن (ئۆفلاین)' : lang === 'ar' ? 'تطبيق الهاتف لأندرويد وآيفون (أوفلاين)' : 'Install RELA / Verba Mobile App (Android & iOS)')}
+              ? (lang === 'ku' ? 'دابەزاندنی RELA بۆ ئایفۆن و ئایپاد (iOS)' : lang === 'ar' ? 'ثبّت RELA على آيفون وآيباد (iOS)' : 'Install RELA on iPhone & iPad (iOS)')
+              : (lang === 'ku' ? 'ئەپڵیکەیشنی مۆبایل بۆ ئەندرۆید و ئایفۆن (ئۆفلاین)' : lang === 'ar' ? 'تطبيق الهاتف لأندرويد وآيفون (أوفلاين)' : 'Install RELA Mobile App (Android & iOS)')}
           </strong>
           <span style="font-size:0.8rem;opacity:0.9;">
             ${ios
@@ -383,6 +491,12 @@ function renderApp() {
     btn.addEventListener('click', () => actions.setLang(btn.dataset.setLang));
   });
   appEl.querySelector('#themeToggleBtn').addEventListener('click', () => actions.toggleTheme());
+  appEl.querySelector('#logoutBtn').addEventListener('click', () => {
+    barzanSpeech.stop();
+    state.authenticated = false;
+    saveState();
+    renderApp();
+  });
   appEl.querySelector('#fontSizeBtn').addEventListener('click', () => actions.cycleFontSize());
   appEl.querySelector('#quickDictBtn').addEventListener('click', () => actions.openQuickDictionary(''));
 

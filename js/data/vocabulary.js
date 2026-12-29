@@ -1,4 +1,4 @@
-// RELA / Verba — Complete Theme 1 Vocabulary Bank (Lessons 1.1, 1.6, 1.11, 1.16)
+// RELA — Complete Theme 1 Vocabulary Bank (Lessons 1.1, 1.6, 1.11, 1.16)
 // Trilingual: English, Kurdish Sorani (کوردی سۆرانی), Arabic (العربية)
 
 export const VOCABULARY = [
@@ -54,7 +54,7 @@ export const VOCABULARY = [
   { id: 'v47', lesson: '1.6', word: 'compulsory', pos: 'adj', ipa: '/kəmˈpʌlsəri/', en: 'Required by law or rule; you must do it', ku: 'ناچاری، زۆرەملێ', ar: 'إلزامي / إجباري', example: 'Is education compulsory up to the age of 16 in your country?', usage: 'Opposite: optional / voluntary.' },
   { id: 'v48', lesson: '1.6', word: 'cram', pos: 'v', ipa: '/kræm/', en: 'To study intensely in a very short time right before an exam', ku: 'خوێندنی خێرا و پەلە پێش تاقیکردنەوە', ar: 'يدرس بكثافة قبل الامتحان مباشرة', example: 'Revise every week so you do not have to cram the night before.', usage: 'Usually considered an ineffective study habit.' },
   { id: 'v49', lesson: '1.6', word: 'curriculum', pos: 'n', ipa: '/kəˈrɪkjələm/', en: 'All the subjects taught in a school or college', ku: 'پرۆگرامی خوێندن، مەنهەج', ar: 'المنهج الدراسي', example: 'Children should study all subjects on the curriculum.', usage: 'Say "on the curriculum".' },
-  { id: 'v50', lesson: '1.6', word: 'dictionary', pos: 'n', ipa: '/ˈdɪkʃənri/', en: 'A book or app giving word meanings, pronunciation, and parts of speech', ku: 'فەرهەنگ', ar: 'قاموس', example: 'Use an English-English dictionary to check pronunciation.', usage: 'RELA / Verba includes a built-in trilingual dictionary!' },
+  { id: 'v50', lesson: '1.6', word: 'dictionary', pos: 'n', ipa: '/ˈdɪkʃənri/', en: 'A book or app giving word meanings, pronunciation, and parts of speech', ku: 'فەرهەنگ', ar: 'قاموس', example: 'Use an English-English dictionary to check pronunciation.', usage: 'RELA includes a built-in trilingual dictionary!' },
   { id: 'v51', lesson: '1.6', word: 'dormitory', pos: 'n', ipa: '/ˈdɔːmɪtri/', en: 'A large building with bedrooms for students (similar to hall of residence)', ku: 'بەشەناوخۆیی', ar: 'سكن داخلي / مهجع', example: 'Many students from outside Erbil stay in the university dormitory.', usage: 'Often shortened to "dorm".' },
   { id: 'v52', lesson: '1.6', word: 'drop (a subject)', pos: 'v', ipa: '/drɒp/', en: 'To stop studying a particular school or university subject', ku: 'وازهێنان لە وانەیەک', ar: 'يترك / يسقط مادة دراسية', example: 'Students should not drop Geography at the age of 14.', usage: 'Collocation: drop a subject / drop a course.' },
   { id: 'v53', lesson: '1.6', word: 'examination', pos: 'n', ipa: '/ɪɡˌzæmɪˈneɪʃn/', en: 'A formal written or spoken test of knowledge (exam)', ku: 'تاقیکردنەوە', ar: 'امتحان', example: 'When do you sit national examinations in Kurdistan?', usage: 'Collocations: sit an exam, take an exam, set an exam, pass/fail an exam.' },

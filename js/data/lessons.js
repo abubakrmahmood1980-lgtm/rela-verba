@@ -1,4 +1,4 @@
-// RELA / Verba — Exact Textbook Mirror for Theme 1: Education (Pages 4–39)
+// RELA — Exact Textbook Mirror for Theme 1: Education (Pages 4–39)
 // Every section, lesson, real image, audio track, step-by-step EN/KU/AR explanation, and interactive exercise
 
 export const LESSONS = [

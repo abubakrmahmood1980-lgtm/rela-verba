@@ -1,4 +1,4 @@
-// RELA / Verba — Enhanced Speaking Practice & Live Student Voice Recorder + Model Comparison + Initial Feedback
+// RELA — Enhanced Speaking Practice & Live Student Voice Recorder + Model Comparison + Initial Feedback
 
 import { icon } from './logo.js';
 import { t, pick } from '../i18n.js';

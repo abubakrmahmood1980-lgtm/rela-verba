@@ -1,4 +1,4 @@
-// RELA / Verba — Standalone Simple Grammar Hub (Theme 1: All 6 Core Grammar Pillars)
+// RELA — Standalone Simple Grammar Hub (Theme 1: All 6 Core Grammar Pillars)
 // Simple trilingual rules, comparison tables, common mistakes, and 3-level graded exercises
 
 export const GRAMMAR_MODULES = [

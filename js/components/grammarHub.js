@@ -1,4 +1,4 @@
-// RELA / Verba — Standalone Simple Grammar Hub
+// RELA — Standalone Simple Grammar Hub
 // Simple language explanations, compact tables, clear comparisons, and graded exercises (Level 1 → 3)
 
 import { icon } from './logo.js';
