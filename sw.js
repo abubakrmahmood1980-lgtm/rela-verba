@@ -1,5 +1,5 @@
-// RELA — Offline-First Service Worker (iOS Safari + Android Chrome PWA)
-const CACHE_NAME = 'rela-v4';
+// RELA — Offline-First Service Worker v5 (Network-First for App/Manifest, Cache-First for Media)
+const CACHE_NAME = 'rela-v5';
 
 const CORE_ASSETS = [
   './',
@@ -54,9 +54,28 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  // Let Range requests (video/audio scrubbing) pass cleanly to network first
   if (req.headers.get('range')) return;
 
+  const isAppShell =
+    req.mode === 'navigate' ||
+    /\.(html|js|css|json|webmanifest)(\?.*)?$/i.test(url.pathname);
+
+  if (isAppShell) {
+    // NETWORK-FIRST for HTML, JS, CSS & manifest.json so devices ALWAYS get the latest Barzan manifest when online,
+    // while seamlessly falling back to cache when 100% offline!
+    event.respondWith(
+      fetch(req).then(res => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(req, clone)).catch(() => {});
+        }
+        return res;
+      }).catch(() => caches.match(req).then(c => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // CACHE-FIRST for immutable media assets (MP3s, images, icons)
   event.respondWith(
     caches.match(req).then(cached => {
       if (cached) return cached;
@@ -66,7 +85,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(cache => cache.put(req, clone)).catch(() => {});
         }
         return res;
-      }).catch(() => caches.match('./index.html'));
+      });
     })
   );
 });

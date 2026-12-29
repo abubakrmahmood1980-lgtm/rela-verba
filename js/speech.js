@@ -18,25 +18,33 @@ class BarzanSpeechEngine {
     };
 
     if (typeof window !== 'undefined') {
-      this.manifestPromise = fetch('./media-barzan/manifest.json')
-        .then(r => (r.ok ? r.json() : {}))
-        .then(map => {
-          Object.entries(map || {}).forEach(([txt, url]) => {
-            const norm = txt.replace(/\s+/g, ' ').trim();
-            this.urlCache.set(txt.trim(), url);
-            this.urlCache.set(norm, url);
-          });
-          this.manifestReady = true;
-        })
-        .catch(() => { this.manifestReady = true; });
+      this.manifestPromise = this.reloadManifest('./media-barzan/manifest.json?v=1.3.1');
       const isLocalServer = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
       if (isLocalServer) {
-        fetch('/api/barzan-voice')
+        fetch('/api/barzan-voice', { cache: 'no-store' })
           .then(r => r.json())
           .then(meta => { if (meta && meta.voiceId) this.voiceMeta = meta; })
           .catch(() => {});
       }
     }
+  }
+
+  reloadManifest(url = `./media-barzan/manifest.json?t=${Date.now()}`) {
+    return fetch(url, { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : {}))
+      .then(map => {
+        Object.entries(map || {}).forEach(([txt, audioUrl]) => {
+          const norm = txt.replace(/\s+/g, ' ').trim();
+          this.urlCache.set(txt.trim(), audioUrl);
+          this.urlCache.set(norm, audioUrl);
+        });
+        this.manifestReady = true;
+        return map;
+      })
+      .catch(() => {
+        this.manifestReady = true;
+        return {};
+      });
   }
 
   stop() {
@@ -71,6 +79,11 @@ class BarzanSpeechEngine {
         await this.manifestPromise;
       }
       let audioUrl = this.urlCache.get(cacheKey) || this.urlCache.get(cacheKey.replace(/\s+/g, ' ').trim());
+      if (!audioUrl) {
+        // Retry fresh manifest once in case of stale cache
+        await this.reloadManifest();
+        audioUrl = this.urlCache.get(cacheKey) || this.urlCache.get(cacheKey.replace(/\s+/g, ' ').trim());
+      }
       const isLocalServer = typeof location !== 'undefined' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost');
       if (!audioUrl && isLocalServer) {
         if (onLoading) onLoading(true);
@@ -93,26 +106,41 @@ class BarzanSpeechEngine {
       }
       if (!audioUrl) throw new Error('Offline uncached phrase');
 
-      const audio = new Audio(audioUrl);
-      audio.playbackRate = playbackRate;
-      this.activeAudio = audio;
-      this.isSpeaking = true;
-
-      audio.onplay = () => {
+      const playAudioUrl = (url, allowRetry) => new Promise((resolve, reject) => {
+        const audio = new Audio(url);
+        audio.playbackRate = playbackRate;
+        this.activeAudio = audio;
         this.isSpeaking = true;
-        if (onStart) onStart();
-      };
-      audio.onended = () => {
-        this.isSpeaking = false;
-        this.activeAudio = null;
-        if (onEnd) onEnd();
-      };
-      audio.onerror = () => {
-        this.isSpeaking = false;
-        this.activeAudio = null;
-        if (onEnd) onEnd();
-      };
-      await audio.play();
+
+        audio.onplay = () => {
+          this.isSpeaking = true;
+          if (onStart) onStart();
+        };
+        audio.onended = () => {
+          if (this.activeAudio !== audio) return;
+          this.isSpeaking = false;
+          this.activeAudio = null;
+          if (onEnd) onEnd();
+          resolve();
+        };
+        audio.onerror = async () => {
+          if (this.activeAudio !== audio) return;
+          this.isSpeaking = false;
+          this.activeAudio = null;
+          if (allowRetry) {
+            await this.reloadManifest();
+            const freshUrl = this.urlCache.get(cacheKey) || this.urlCache.get(cacheKey.replace(/\s+/g, ' ').trim());
+            if (freshUrl && freshUrl !== url) {
+              playAudioUrl(freshUrl, false).then(resolve).catch(reject);
+              return;
+            }
+          }
+          reject(new Error('Audio element failed to load ' + url));
+        };
+        audio.play().catch(reject);
+      });
+
+      await playAudioUrl(audioUrl, true);
     } catch (err) {
       if (err && err.name === 'AbortError') return;
       if (onLoading) onLoading(false);

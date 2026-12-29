@@ -13,6 +13,7 @@ export function mountSmartboardPlayer(container, smartboardData, { lang = 'en', 
   let isLoadingAudio = false;
   let subMode = subtitleMode; // 'off' | 'ku' | 'ar' — strictly mutually exclusive
   let speed = 1.0;
+  let playToken = 0;
 
   function render() {
     const slides = smartboardData.slides;
@@ -118,6 +119,7 @@ export function mountSmartboardPlayer(container, smartboardData, { lang = 'en', 
 
     container.querySelectorAll('[data-dot]').forEach(dot => {
       dot.addEventListener('click', () => {
+        playToken++;
         barzanSpeech.stop();
         currentSlide = parseInt(dot.dataset.dot, 10);
         if (isPlaying) playSlide(currentSlide);
@@ -127,6 +129,7 @@ export function mountSmartboardPlayer(container, smartboardData, { lang = 'en', 
 
     container.querySelector('#sbPlayBtn').addEventListener('click', () => {
       if (isPlaying) {
+        playToken++;
         isPlaying = false;
         barzanSpeech.stop();
         render();
@@ -138,6 +141,7 @@ export function mountSmartboardPlayer(container, smartboardData, { lang = 'en', 
 
     container.querySelector('#sbPrevBtn').addEventListener('click', () => {
       if (currentSlide > 0) {
+        playToken++;
         barzanSpeech.stop();
         currentSlide--;
         if (isPlaying) playSlide(currentSlide);
@@ -147,6 +151,7 @@ export function mountSmartboardPlayer(container, smartboardData, { lang = 'en', 
 
     container.querySelector('#sbNextBtn').addEventListener('click', () => {
       if (currentSlide < slides.length - 1) {
+        playToken++;
         barzanSpeech.stop();
         currentSlide++;
         if (isPlaying) playSlide(currentSlide);
@@ -155,6 +160,7 @@ export function mountSmartboardPlayer(container, smartboardData, { lang = 'en', 
     });
 
     container.querySelector('#sbReplayBtn').addEventListener('click', () => {
+      playToken++;
       barzanSpeech.stop();
       currentSlide = 0;
       isPlaying = true;
@@ -163,22 +169,25 @@ export function mountSmartboardPlayer(container, smartboardData, { lang = 'en', 
   }
 
   function playSlide(idx) {
+    const myToken = ++playToken;
     currentSlide = idx;
     render();
     const s = smartboardData.slides[idx];
     barzanSpeech.speak(s.narrationEn, {
       rate: speed,
       onLoading: loading => {
+        if (myToken !== playToken) return;
         isLoadingAudio = loading;
         const btn = container.querySelector('#sbPlayBtn');
         if (btn && loading) btn.textContent = '...';
       },
       onStart: () => {
+        if (myToken !== playToken) return;
         isLoadingAudio = false;
         render();
       },
       onEnd: () => {
-        if (!isPlaying) return;
+        if (myToken !== playToken || !isPlaying) return;
         if (currentSlide < smartboardData.slides.length - 1) {
           currentSlide++;
           playSlide(currentSlide);

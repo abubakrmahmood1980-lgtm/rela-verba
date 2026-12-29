@@ -118,7 +118,7 @@ function serveFile(req, res, filePath) {
         'Content-Length': stat.size,
         'Content-Type': contentType,
         'Accept-Ranges': 'bytes',
-        'Cache-Control': ext === '.html' || ext === '.js' || ext === '.css' ? 'no-cache' : 'public, max-age=86400',
+        'Cache-Control': (ext === '.html' || ext === '.js' || ext === '.css' || ext === '.json' || ext === '.webmanifest') ? 'no-store, no-cache, must-revalidate' : 'public, max-age=86400',
       });
       fs.createReadStream(filePath).pipe(res);
     }
