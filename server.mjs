@@ -140,77 +140,123 @@ function readJsonBody(req) {
   });
 }
 
-async function synthesizeBarzanAudio(text, customStyle = null) {
-  const cfg = loadVoiceConfig();
-  const cleanText = String(text || '').trim().slice(0, 2200);
+const REF_AUDIO_PATH = path.join(WORKSPACE_ROOT, 'Barzan Sound', 'Barzan 3.mp4');
+const REF_TRANSCRIPT = "Dear students, today we are talking about something which is really interesting. It is about a story that happened long time ago, but it's based on truth. I would like you to listen to me carefully because this is something that will remain with you all the time and it could be a great memory in your life.";
+const FREE_VOICE_KEY = 'barzan-free-zero-shot-v1';
+let qwenUploadedPath = null;
+let chatterboxUploadedPath = null;
+
+function extractGradioAudioUrl(sseText) {
+  const lines = sseText.split('\n');
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const line = lines[i].trim();
+    if (!line.startsWith('data:')) continue;
+    try {
+      const parsed = JSON.parse(line.slice(5).trim());
+      const findUrl = obj => {
+        if (!obj) return null;
+        if (typeof obj === 'string' && obj.startsWith('http')) return obj;
+        if (Array.isArray(obj)) {
+          for (const x of obj) { const u = findUrl(x); if (u) return u; }
+        } else if (typeof obj === 'object') {
+          if (typeof obj.url === 'string' && obj.url.startsWith('http')) return obj.url;
+          for (const v of Object.values(obj)) { const u = findUrl(v); if (u) return u; }
+        }
+        return null;
+      };
+      const u = findUrl(parsed);
+      if (u) return u;
+    } catch {}
+  }
+  return null;
+}
+
+async function uploadRefToGradio(spaceUrl) {
+  const form = new FormData();
+  form.append('files', new Blob([fs.readFileSync(REF_AUDIO_PATH)], { type: 'audio/mp4' }), 'barzan_ref.mp4');
+  const res = await fetch(`${spaceUrl}/gradio_api/upload`, { method: 'POST', body: form });
+  if (!res.ok) throw new Error('Upload failed: ' + res.status);
+  return (await res.json())[0];
+}
+
+async function synthesizeBarzanAudio(text) {
+  const cleanText = String(text || '').trim().slice(0, 1800);
   if (!cleanText) throw new Error('Empty text');
 
-  const hash = crypto.createHash('sha256').update(`${cfg.voiceId}|${cleanText}`).digest('hex').slice(0, 24);
+  // Check offline manifest first
+  const manifestPath = path.join(BARZAN_DIR, 'manifest.json');
+  if (fs.existsSync(manifestPath)) {
+    try {
+      const m = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      if (m[cleanText]) return { url: m[cleanText], cached: true };
+    } catch {}
+  }
+
+  const hash = crypto.createHash('sha256').update(`${FREE_VOICE_KEY}|${cleanText}`).digest('hex').slice(0, 24);
   const cachePath = path.join(CACHE_DIR, `${hash}.wav`);
-  if (fs.existsSync(cachePath)) {
-    return { cachePath, url: `/media-barzan/cache/${hash}.wav`, cached: true };
+  const relUrl = `./media-barzan/cache/${hash}.wav`;
+  if (fs.existsSync(cachePath) && fs.statSync(cachePath).size > 2000) {
+    return { cachePath, url: relUrl, cached: true };
   }
 
-  const key = process.env.GEMINI_API_KEY || '';
-  if (!key) throw new Error('GEMINI_API_KEY not configured on server');
-  const base = (process.env.GOOGLE_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
+  if (!fs.existsSync(REF_AUDIO_PATH)) throw new Error('Barzan reference audio missing');
 
-  const res = await fetch(`${base}/v1beta/interactions`, {
-    method: 'POST',
-    headers: {
-      'x-goog-api-key': key,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      model: cfg.model || 'gemini-3.8-flash-tts',
-      input: [{
-        type: 'user_input',
-        content: [{
-          type: 'text',
-          text: cleanText,
-          annotations: [{
-            type: 'speech_metadata',
-            style: customStyle || cfg.style || 'calm, warm, clear Kurdish university English teacher',
-          }],
-        }],
-      }],
-      response_format: { type: 'audio' },
-      generation_config: {
-        speech_config: [{ voice: cfg.voiceId }],
-      },
-    }),
-  });
+  // Primary FREE zero-shot voice cloning: Qwen3-TTS 1.7B
+  let wavBuf = null;
+  try {
+    const SPACE = 'https://qwen-qwen3-tts.hf.space';
+    if (!qwenUploadedPath) qwenUploadedPath = await uploadRefToGradio(SPACE);
+    const callRes = await fetch(`${SPACE}/gradio_api/call/generate_voice_clone`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        data: [
+          { path: qwenUploadedPath, meta: { _type: 'gradio.FileData' } },
+          REF_TRANSCRIPT,
+          cleanText,
+          'English',
+          false,
+          '1.7B',
+        ],
+      }),
+    });
+    const callJson = await callRes.json();
+    if (callJson.event_id) {
+      const sseText = await (await fetch(`${SPACE}/gradio_api/call/generate_voice_clone/${callJson.event_id}`)).text();
+      const audioUrl = extractGradioAudioUrl(sseText);
+      if (audioUrl) wavBuf = Buffer.from(await (await fetch(audioUrl)).arrayBuffer());
+    }
+  } catch {}
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`TTS API ${res.status}: ${errText.slice(0, 240)}`);
-  }
-
-  const json = await res.json();
-  let audioB64 = json?.output_audio?.data || null;
-  if (!audioB64 && Array.isArray(json?.steps)) {
-    for (let i = json.steps.length - 1; i >= 0; i--) {
-      const step = json.steps[i];
-      if (step.type === 'model_output' && Array.isArray(step.content)) {
-        const audioPart = step.content.find(c => c.type === 'audio' && c.data);
-        if (audioPart) {
-          audioB64 = audioPart.data;
-          break;
-        }
-      }
+  // Fallback FREE zero-shot voice cloning: ResembleAI Chatterbox
+  if (!wavBuf) {
+    const SPACE = 'https://resembleai-chatterbox.hf.space';
+    if (!chatterboxUploadedPath) chatterboxUploadedPath = await uploadRefToGradio(SPACE);
+    const callRes = await fetch(`${SPACE}/gradio_api/call/generate_tts_audio`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        data: [cleanText, { path: chatterboxUploadedPath, meta: { _type: 'gradio.FileData' } }, 0.45, 0.75, 42, 0.5, true],
+      }),
+    });
+    const callJson = await callRes.json();
+    if (callJson.event_id) {
+      const sseText = await (await fetch(`${SPACE}/gradio_api/call/generate_tts_audio/${callJson.event_id}`)).text();
+      const audioUrl = extractGradioAudioUrl(sseText);
+      if (audioUrl) wavBuf = Buffer.from(await (await fetch(audioUrl)).arrayBuffer());
     }
   }
-  if (!audioB64 && Array.isArray(json?.outputs)) {
-    const audioOut = json.outputs.find(o => o.type === 'audio' && o.data);
-    if (audioOut) audioB64 = audioOut.data;
-  }
 
-  if (!audioB64) {
-    throw new Error('No audio returned by Gemini 3.8 Flash TTS');
-  }
+  if (!wavBuf || wavBuf.length < 2000) throw new Error('Free voice cloning unavailable offline');
+  fs.writeFileSync(cachePath, wavBuf);
 
-  fs.writeFileSync(cachePath, Buffer.from(audioB64, 'base64'));
-  return { cachePath, url: `/media-barzan/cache/${hash}.wav`, cached: false };
+  try {
+    const m = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
+    m[cleanText] = relUrl;
+    fs.writeFileSync(manifestPath, JSON.stringify(m, null, 2));
+  } catch {}
+
+  return { cachePath, url: relUrl, cached: false };
 }
 
 const PORT = parseInt(process.env.PORT || '3847', 10);

@@ -129,6 +129,34 @@ export function renderSpeakingStudio(root, state, actions) {
                 ` : ''}
               </div>
             </div>
+
+            <!-- Official Teacher's Book Table 4: Oral Presentation Self / Peer Evaluation Checklist (p. 17) -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <h3 style="margin:0;font-size:1.02rem;font-weight:800;color:var(--uk-navy);">
+                  📋 ${lang === 'ku' ? 'پێوەری فەرمی هەڵسەنگاندنی وتاری زارەکی (کتێبی مامۆستا — خشتەی ٤)' : lang === 'ar' ? 'معيار تقييم العرض الشفوي الرسمي (كتاب المدرس — جدول ٤)' : 'Official Oral Presentation Evaluation Rubric (Teacher’s Book Table 4, p. 17)'}
+                </h3>
+                <span class="pill pill-navy" id="rubricScorePill">Self-Check</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                ${[
+                  { en: '1. Looked up from notes instead of reading every word', ku: '١. سەیری سەرەوە دەکات و تەنها لە کاغەز ناخوێنێتەوە', ar: '١. رفع النظر عن الورقة بدلاً من القراءة الحرفية' },
+                  { en: '2. Made natural eye contact with listeners', ku: '٢. پەیوەندی چاوی سروشتی لەگەڵ گوێگران هەیە', ar: '٢. التواصل البصري الطبيعي مع المستمعين' },
+                  { en: '3. Spoke loudly and clearly enough to be heard', ku: '٣. بە دەنگی بەرز و ڕوون قسەی کرد', ar: '٣. التحدث بصوت واضح ومسموع' },
+                  { en: '4. Spoke at a steady, comfortable speed (not too fast/slow)', ku: '٤. بە خێراییەکی گونجاو قسەی کرد (نە زۆر خێرا نە زۆر هێواش)', ar: '٤. سرعة تحدث متوازنة ومناسبة' },
+                  { en: '5. Used natural intonation & stressed important nouns/adjectives', ku: '٥. ئاوازی سروشتی و جەختی لەسەر وشە گرنگەکان بەکارهێنا', ar: '٥. استخدام تنغيم طبيعي وتشديد الكلمات المفتاحية' },
+                  { en: '6. Used visual aids or clear examples effectively', ku: '٦. نموونەی ڕوون یان وێنەی یارمەتیدەری بەکارهێنا', ar: '٦. استخدام أمثلة واضحة أو وسائل بصرية' },
+                  { en: '7. Highlighted the most important points clearly', ku: '٧. خاڵە هەرە گرنگەکانی بە ڕوونی دیاری کرد', ar: '٧. إبراز النقاط الأكثر أهمية بوضوح' },
+                  { en: '8. Introduced the talk clearly (General Facts first)', ku: '٨. پێشەکی ڕوونی هەبوو (سەرەتا ڕاستییە گشتییەکان)', ar: '٨. تقديم مقدمة واضحة (الحقائق العامة أولاً)' },
+                  { en: '9. Concluded the talk politely and clearly', ku: '٩. کۆتاییەکی ڕێکوپێک و ڕوونی بۆ وتارەکە هێنا', ar: '٩. ختام واضح ومهذب للحديث' },
+                ].map((c, idx) => `
+                  <label style="display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:10px;background:var(--bg);font-size:0.86rem;cursor:pointer;">
+                    <input type="checkbox" class="rubric-check" data-rubric="${idx}" style="width:18px;height:18px;accent-color:var(--uk-navy);" />
+                    <span>${pick(c, lang)}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -160,6 +188,15 @@ export function renderSpeakingStudio(root, state, actions) {
     root.querySelector('#playModelBtn').addEventListener('click', () => barzanSpeech.speak(task.modelAnswer));
     const cmpBtn = root.querySelector('#compareModelBtn');
     if (cmpBtn) cmpBtn.addEventListener('click', () => barzanSpeech.speak(task.modelAnswer));
+
+    const rubricChecks = root.querySelectorAll('.rubric-check');
+    const rubricPill = root.querySelector('#rubricScorePill');
+    rubricChecks.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const count = Array.from(rubricChecks).filter(x => x.checked).length;
+        if (rubricPill) rubricPill.textContent = `${count} / 9 ✓`;
+      });
+    });
 
     root.querySelector('#recordToggleBtn').addEventListener('click', async () => {
       if (!isRecording) {

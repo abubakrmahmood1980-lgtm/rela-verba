@@ -1,5 +1,5 @@
-// RELA — Exact Textbook Mirror for Theme 1: Education (Pages 4–39)
-// Every section, lesson, real image, audio track, step-by-step EN/KU/AR explanation, and interactive exercise
+// RELA — Exact Textbook + Official Salahaddin University Teacher's Book Mirror (Theme 1: Education, pp. 4–39)
+// Includes official objectives, methodology tips, missing transcripts, exact answer keys, tables, and interactive exercises
 
 export const LESSONS = [
   // ==================== INTRODUCTION ====================
@@ -8,10 +8,32 @@ export const LESSONS = [
     section: 'Overview',
     page: '4–9',
     title: { en: 'Introduction & Book Map', ku: 'پێشەکی و نەخشەی کتێبەکە', ar: 'المقدمة وخريطة الكتاب' },
-    subtitle: { en: 'General English for University Students — Salahaddin University', ku: 'ئینگلیزی گشتی بۆ قوتابیانی زانکۆی سەلاحەدین', ar: 'اللغة الإنجليزية العامة لطلبة جامعة صلاح الدين' },
+    subtitle: { en: 'General English for University Students — Salahaddin University-Erbil', ku: 'ئینگلیزی گشتی بۆ قوتابیانی زانکۆی سەلاحەدین - هەولێر', ar: 'اللغة الإنجليزية العامة لطلبة جامعة صلاح الدين - أربيل' },
     photos: ['./media/images/intro_graduates.jpg', './media/images/cover_whiteboard.jpg', './media/images/cover_classroom.jpg'],
     smartboardId: 'listening-intro',
     audioIds: [],
+    objectives: {
+      en: [
+        'Understand the 4-skill, 5-lesson academic cycle of General English for University Students.',
+        'Master the Theme 1 Book Map (Listening, Speaking, Reading, Writing + Everyday English, Quiz, Portfolio).',
+        'Learn how the Salahaddin University Task Force adapted this course specifically for first-year students in Kurdistan.',
+      ],
+      ku: [
+        'تێگەیشتن لە سیستەمی ٤ کارامەیی و ٥ وانەی کتێبی General English for University Students.',
+        'شارەزابوون لە نەخشەی یەکەی یەکەم (گوێگرتن، قسەکردن، خوێندنەوە، نووسین + ئینگلیزی ڕۆژانە، تاقیکردنەوە، پۆرتفۆلیۆ).',
+        'ئاشنابوون بە پێکهاتەی کۆرسەکە کە لیژنەی زانکۆی سەلاحەدین تایبەت بۆ قۆناغی یەکەم ئامادەی کردووە.',
+      ],
+      ar: [
+        'فهم دورة الدروس الخمسة للمهارات الأكاديمية الأربع في كتاب General English for University Students.',
+        'إتقان خريطة الوحدة الأولى (الاستماع، المحادثة، القراءة، الكتابة + الإنجليزية اليومية، الاختبار، وملف الإنجاز).',
+        'التعرف على منهجية فريق جامعة صلاح الدين المصممة خصيصاً لطلبة المرحلة الأولى.',
+      ],
+    },
+    teacherTip: {
+      en: 'Official Teacher’s Book Credit & Insight: Adapted by the Salahaddin University-Erbil Task Force (Dr Ibrahim I. Hamaresh, Dr Fatima R. Hassan, Dr Ali M. Jukil, Dr Himdad A. Muhammed; Authors: Terry & Anna Phillips with Nicholas Regan, Garnet Education 2012). Key Secret: 80–90% of academic English is written and spoken in the Present Simple!',
+      ku: 'تێبینی فەرمی کتێبی مامۆستا: ئەم پرۆگرامە لەلایەن لیژنەی زانکۆی سەلاحەدین (د. ئیبراهیم ئی. هەمەڕەش، د. فاتیمە ڕ. حەسەن، د. عەلی م. جوکل، د. هیمداد ع. محەمەد) گونجێنراوە. نهێنی گرنگ: ٨٠–٩٠٪ی ئینگلیزی ئەکادیمی لە کاتی ڕانەبردووی سادە (Present Simple) دایە!',
+      ar: 'ملاحظة رسمية من كتاب المدرس: أُعدّ المنهج بالتعاون مع فريق جامعة صلاح الدين (د. إبراهيم همرش، د. فاطمة حسن، د. علي جوكل، د. همداد محمد). سرّ مهم: ٨٠–٩٠٪ من الإنجليزية الأكاديمية تستخدم زمن المضارع البسيط!',
+    },
     explanation: {
       en: 'General English for University Students is specially designed for first-year students across all colleges at Salahaddin University-Erbil. Theme 1 (Education) develops all four academic skills: Listening to lectures, Speaking in tutorials/seminars, Reading for research, and Writing assignments. Each skill section follows a 5-lesson cycle (Vocabulary → Real-time practice → Learning skills → Grammar → Applying skills), plus Everyday English, Knowledge Quiz, and Portfolio.',
       ku: 'کتێبی General English for University Students بەتایبەتی بۆ قوتابیانی قۆناغی یەکەمی سەرجەم کۆلێژ و بەشەکانی زانکۆی سەلاحەدین دانراوە. یەکەی یەکەم (Education) هەر چوار کارامەییەکە گەشە پێ دەدات: گوێگرتن لە وانە، قسەکردن لە سیمینار، خوێندنەوە بۆ توێژینەوە، و نووسینی ڕاپۆرت. هەر بەشێک ٥ وانەی سەرەکی هەیە لەگەڵ Everyday English و Knowledge Quiz و Portfolio.',
@@ -47,6 +69,28 @@ export const LESSONS = [
     photos: ['./media/images/cover_whiteboard.jpg'],
     smartboardId: 'listening-intro',
     audioIds: ['1.1', '1.2', '1.3', '1.4'],
+    objectives: {
+      en: [
+        'Recognize and pronounce 41 core university vocabulary items from Theme 1.',
+        'Agree and disagree politely with opinions about education.',
+        'Build semantic connections between related words (e.g., "in charge of" vs "responsible for").',
+      ],
+      ku: [
+        'ناسینەوە و خوێندنەوەی ٤١ وشەی سەرەکی زانکۆیی لە یەکەی یەکەم.',
+        'دەربڕینی هاوڕابوون و ناهاوڕابوون بە شێوەیەکی ئەکادیمی.',
+        'دروستکردنی پەیوەندی مانایی نێوان وشەکان (وەک جیاوازی in charge of و responsible for).',
+      ],
+      ar: [
+        'التعرف على ٤١ مفردة جامعية أساسية ونطقها بدقة.',
+        'التعبير عن الموافقة والاختلاف حول الآراء التعليمية بأسلوب مهذب.',
+        'بناء الروابط الدلالية بين الكلمات المتقاربة مثل in charge of و responsible for.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Note (p. 23): Your brain remembers words faster when you group them by meaning (e.g., subjects, opposites, campus places) rather than memorizing random alphabetical lists!',
+      ku: 'تێبینی کتێبی مامۆستا (ل. ٢٣): مێشکت وشەکان خێراتر لەبیر دەمێنێت کاتێک بەپێی پەیوەندی مانا پۆلێنیان دەکەیت (وەک وانەکان، دژواتاکان، شوێنەکان) نەک بە تەنها لەبەرکردنی لیستی ئەلفوبێ!',
+      ar: 'ملاحظة كتاب المدرس (ص ٢٣): يتذكر الدماغ المفردات أسرع عند ربطها دلالياً (المواد، الأضداد، الأماكن) بدلاً من الحفظ العشوائي!',
+    },
     explanation: {
       en: 'Lesson 1.1 introduces 41 essential university words. Step 1 (Ex A): Listen to opinions about education and notice how students agree ("I think that’s true") or disagree ("Actually, I don’t agree"). Step 2 (Ex B): Practice placing academic words in context (academic year, semester, faculty, lecturer, staff, accommodation, campus, fresher). Step 3 (Ex C): Build semantic connections between pairs of words (opposites, categories, and usage differences like "in charge of" vs "responsible for").',
       ku: 'وانەی ١.١ چل و یەک وشەی سەرەکی زانکۆیی دەناسێنێت. هەنگاوی ١ (ڕاهێنانی A): گوێ لە بۆچوونەکان بگرە و بزانە چۆن هاوڕابوون یان ناهاوڕابوون دەردەبڕن. هەنگاوی ٢ (ڕاهێنانی B): دانانی وشە ئەکادیمییەکان لە ڕستەدا. هەنگاوی ٣ (ڕاهێنانی C): پەیوەندی نێوان جووتە وشەکان (دژواتا، هاوپۆل، و جیاوازی بەکارهێنانی in charge of و responsible for).',
@@ -91,6 +135,28 @@ export const LESSONS = [
     smartboardId: 'listening-intro',
     audioIds: ['1.5', '1.6', '1.7'],
     dvdId: 'dvd-1',
+    objectives: {
+      en: [
+        'Predict the content of a university welcome speech from visual clues and titles.',
+        'Identify key university staff members (Dean, Bursar, Head of Year 1, Accommodation Manager, ISS).',
+        'Locate 9 campus buildings on a map and understand spoken definitions in real time.',
+      ],
+      ku: [
+        'پێشبینیکردنی ناوەڕۆکی وتاری بەخێرهاتنی زانکۆ لە ڕێگەی وێنە و ناونیشانەکانەوە.',
+        'ناسینەوەی بەرپرسانی سەرەکی زانکۆ (ڕاگر، بەرپرسی دارایی، سەرۆکی قۆناغی ١، ISS).',
+        'دیاریکردنی ٩ باڵەخانەی کەمپ لەسەر نەخشە و تێگەیشتن لە پێناسە وتراوەکان.',
+      ],
+      ar: [
+        'التنبؤ بمحتوى خطاب الترحيب الجامعي من الصور والعناوين.',
+        'التعرف على كبار المسؤولين الجامعيين ومهام كل منهم.',
+        'تحديد مواقع ٩ مبانٍ في الحرم الجامعي وفهم التعريفات المنطوقة.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Campus Guide (p. 27): Remember ALL 9 campus locations — including ISS (International Student Support) for visa problems & extra English help, JCR/SCR for staff common rooms, and Admin Block for tuition fees!',
+      ku: 'ڕێنمایی کتێبی مامۆستا (ل. ٢٧): هەر ٩ شوێنەکەی کەمپت لەبیر بێت — لەوانە ISS بۆ کێشەی ڤیزا و یارمەتی ئینگلیزی، JCR/SCR بۆ ژووری ستاف و مامۆستایان، و Admin Block بۆ کرێی خوێندن!',
+      ar: 'دليل كتاب المدرس (ص ٢٧): تذكر جميع المباني التسعة بما فيها مكتب ISS لمشكلات التأشيرة والدعم الإضافي للغة الإنجليزية، وقاعتا JCR/SCR للكادر الأكاديمي.',
+    },
     explanation: {
       en: 'In Lesson 1.2, you listen to two authentic university welcome talks: Mr Peter Beech introduces the key staff of the Faculty of Education, and Mrs Pat Pinner tours the campus map while defining essential terms (campus, resources, fees, Welfare Office, JCR, SCR, hall of residence, Students’ Union). Notice how speakers immediately explain difficult words in context!',
       ku: 'لە وانەی ١.٢ گوێ لە دوو وتاری بەخێرهاتنی زانکۆیی دەگریت: بەڕێز پیتەر بیچ ستافی کۆلێژەکە دەناسێنێت و خاتوو پینەر باڵەخانەکانی سەر نەخشەی کەمپ و پێناسە گرنگەکان ڕوون دەکاتەوە.',
@@ -136,8 +202,30 @@ export const LESSONS = [
     subtitle: { en: 'Definition Signals + /p/ vs /b/ + /ɪ/ vs /iː/', ku: 'ئاماژەکانی پێناسە + دەنگەکانی /p/ و /b/ + /ɪ/ و /iː/', ar: 'إشارات التعريف + الأصوات /p/ و /b/ + /ɪ/ و /iː/' },
     photos: [],
     smartboardId: 'listening-definitions',
-    audioIds: ['1.8', '1.10', '1.11', '1.12'],
+    audioIds: ['1.8', '1.9', '1.10', '1.11', '1.12'],
     dvdId: 'dvd-2',
+    objectives: {
+      en: [
+        'Recognize stressed syllables in 12 key university words.',
+        'Wait for and catch spoken definitions after signal phrases (That means, In other words, which is).',
+        'Distinguish voiceless /p/ vs voiced /b/ and short /ɪ/ vs long /iː/ in spoken English.',
+      ],
+      ku: [
+        'ناسینەوەی بڕگە جەختلێکراوەکان (stressed syllables) لە ١٢ وشەی زانکۆییدا.',
+        'چاوەڕوانکردن و گرتنی پێناسە وتراوەکان دوای دەستەواژەکانی That means و In other words.',
+        'جیاکردنەوەی دەنگی /p/ لە /b/ و بزوێنی کورت /ɪ/ لە درێژ /iː/.',
+      ],
+      ar: [
+        'تمييز المقاطع المشددة في ١٢ كلمة جامعية مفتاحية.',
+        'التقاط التعريفات المنطوقة بعد إشارات التعريف (That means, In other words, which is).',
+        'التمييز السمعي بين /p/ و /b/ وبين الحركة القصيرة /ɪ/ والطويلة /iː/.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Tip (pp. 28–30): Put a piece of paper in front of your mouth — when you say /p/ (pen, pay, campus), the paper moves from a puff of air; when you say /b/ (Ben, bursar, both), it stays still! Also listen to newly restored Track 1.9 (Mrs Pinner) below!',
+      ku: 'ئامۆژگاری کتێبی مامۆستا (ل. ٢٨–٣٠): کاغەزێک لەبەردەم دەمت ڕابگرە — لە کاتی وتنی /p/ (pen, pay) هەوایەک دێتە دەرەوە و کاغەزەکە دەجوڵێت، بەڵام لە /b/ (Ben, both) ناجوڵێت! هەروەها گوێ لە تراکی ١.٩ی خاتوو پینەر بگرە کە لە کتێبی مامۆستاوە زیاد کراوە.',
+      ar: 'نصيحة كتاب المدرس (ص ٢٨–٣٠): ضع ورقة أمام فمك؛ عند نطق /p/ (pen, pay) تتحرك الورقة بفعل دفقة الهواء، أما مع /b/ (Ben, both) فلا تتحرك! واستمع للمسار 1.9 المُضاف حديثاً من كتاب المدرس.',
+    },
     explanation: {
       en: 'Skills Check: In academic English, lecturers often define a new term immediately after saying it. Listen carefully for signal phrases: "That means...", "That is / That’s...", "I mean...", "In other words...", "...which is / are...", or a short pause followed by the definition. Also practice hearing the contrast between soft /p/ (pen) vs voiced /b/ (Ben) and short /ɪ/ (fill) vs long /iː/ (feel).',
       ku: 'پشکنینی کارامەیی: مامۆستایان دوای بەکارهێنانی وشەی نوێ پێناسەی دەکەن بە دەستەواژەکانی That means، I mean، In other words، which is. هەروەها جیاوازی دەنگەکانی /p/ لەگەڵ /b/ و بزوێنی کورت /ɪ/ لەگەڵ درێژ /iː/ ڕاهێنان بکە.',
@@ -183,6 +271,25 @@ export const LESSONS = [
     ],
     smartboardId: 'listening-definitions',
     audioIds: ['1.13', '1.14'],
+    objectives: {
+      en: [
+        'Recognize and construct noun definitions using Subject + is + general word + extra details (SVC).',
+        'Recognize and construct action definitions using Subject + means/is + gerund (-ing).',
+      ],
+      ku: [
+        'دروستکردنی پێناسەی ناوەکان بە یاسای: ناو + is + وشەی گشتی + زانیاری زیادە.',
+        'دروستکردنی پێناسەی کردارەکان بە یاسای: کردار + means / is + کردار-ing.',
+      ],
+      ar: [
+        'بناء تعريفات الأسماء بنمط: الاسم + is + كلمة عامة + تفاصيل إضافية.',
+        'بناء تعريفات الأفعال باستخدام صيغة المصدر (Gerund -ing) بعد means أو is.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Grammar Note (p. 31): Notice the difference between "A dean is a person..." (Noun Complement) and "Revising means going over..." (Gerund -ing). Never drop the article "a/an" before singular general words!',
+      ku: 'تێبینی کتێبی مامۆستا (ل. ٣١): هەرگیز ئارتیکڵی a/an لە پێش وشە گشتییە تاکەکان (a person, a place, a machine) لەبیر مەکە، و دوای means هەمیشە کردارەکە بە -ing بنووسە.',
+      ar: 'ملاحظة كتاب المدرس (ص ٣١): لا تنسَ أداة التنكير a/an قبل الكلمة العامة المفردة (a person/a place/a machine)، واستخدم دائماً -ing بعد means.',
+    },
     explanation: {
       en: 'Two core structures for academic definitions: (1) Defining a NOUN: [Subject] + is + [general word: a place / a person / a machine / a text / a list] + [more information]. Example: "A projector is a machine for showing slides." (2) Defining an ACTION: [Subject] + means / is + [gerund -ing] + [more information]. Example: "Revising is going over something you studied before."',
       ku: 'دوو یاسای سەرەکی پێناسەکردن: (١) بۆ ناو: ناو + is + وشەیەکی گشتی (a place/a person/a machine/a list) + زانیاری زیادە. (٢) بۆ کردار: کردار + means / is + کردارێکی تر بە -ing + زانیاری زیادە.',
@@ -233,6 +340,25 @@ export const LESSONS = [
     smartboardId: 'listening-definitions',
     audioIds: ['1.15', '1.16'],
     dvdId: 'dvd-2',
+    objectives: {
+      en: [
+        'Apply definition-listening skills to an authentic lecture about 6 British university customs.',
+        'Compare British academic customs (titles, eye contact, social distance, participation) with Kurdish culture.',
+      ],
+      ku: [
+        'جێبەجێکردنی کارامەیی گوێگرتن بۆ پێناسەکان لە وتارێکی ڕەسەن لەسەر ٦ دابونەریتی بەریتانی.',
+        'بەراوردکردنی دابونەریتی زانکۆیی بەریتانی (نازناو، پەیوەندی چاو، مەودای کۆمەڵایەتی) لەگەڵ کولتووری کوردی.',
+      ],
+      ar: [
+        'تطبيق مهارة التقاط التعريفات على محاضرة حول ٦ عادات جامعية بريطانية.',
+        'مقارنة الأعراف الجامعية البريطانية بثقافتنا المحلية.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Cultural Note (p. 33): In the UK, "Professor" is ONLY for the Head of a university department (very senior), whereas "Doctor" is for anyone with a PhD, and "Mr/Mrs/Ms" MUST go with the surname — never say "Mr John"!',
+      ku: 'تێبینی کولتووری کتێبی مامۆستا (ل. ٣٣): لە بەریتانیا نازناوی Professor تەنها بۆ پلەیەکی زۆر باڵای سەرۆک بەشە، و هەرگیز نابێت Mr/Mrs/Dr لەگەڵ ناوی یەکەم بەکاربهێنیت — هەمیشە لەگەڵ ناوی خێزانی (وەک Mr Williams)!',
+      ar: 'ملاحظة ثقافية من كتاب المدرس (ص ٣٣): في بريطانيا يُستخدم لقب Professor لمنصب أكاديمي رفيع فقط، ولا يُستخدم Mr/Mrs/Dr أبداً مع الاسم الأول بل مع اسم العائلة فقط!',
+    },
     explanation: {
       en: 'Mr Tim Mills (Head of ISS) explains six vital British university customs: (1) Greetings & Titles (always Title + Surname, e.g., Mr Williams; Dr only for PhD; Professor for Head of Dept), (2) Handshakes (not daily with classmates), (3) Eye contact (direct eye contact shows respect), (4) Social distance (~60 cm / arm’s length), (5) Gender equality (equal pay and status), and (6) Participation (answering and asking questions in lectures & tutorials). Compare these thoughtfully with Kurdish culture!',
       ku: 'بەڕێز تیم میڵز شەش دابونەریتی زانکۆیی بەریتانی ڕوون دەکاتەوە: سڵاوکردن و بەکارهێنانی نازناو لەگەڵ ناوی خێزانی، تۆقەکردن، پەیوەندی چاو (سەیرکردنی چاو نیشانەی ڕێزە)، مەودای کۆمەڵایەتی ٦٠ سم، یەکسانی ڕەگەزی، و بەشداریکردنی کارا لە وانەکاندا. بەراوردی بکە لەگەڵ کولتووری کوردی!',
@@ -263,6 +389,25 @@ export const LESSONS = [
     photos: [],
     smartboardId: 'speaking-systems',
     audioIds: ['1.17'],
+    objectives: {
+      en: [
+        'Learn 36 speaking vocabulary items to discuss schools, exams, and teaching styles.',
+        'Decode IPA phonetic transcriptions (/ɪ/ vs /iː/) between slashes in English dictionaries.',
+      ],
+      ku: [
+        'فێربوونی ٣٦ وشەی قسەکردن بۆ باسکردنی قوتابخانە و تاقیکردنەوە و شێوازی وانەوتنەوە.',
+        'خوێندنەوەی هێما فۆنەتیکییەکانی ناو فەرهەنگ لە نێوان دوو هێڵی لاردا (/.../).',
+      ],
+      ar: [
+        'إتقان ٣٦ مفردة لمناقشة المدارس والامتحانات وأساليب التدريس.',
+        'قراءة الرموز الصوتية IPA بين الخطين المائلين في القاموس.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Pronunciation Tip (p. 35): The two dots (ː) in /iː/ mean "hold the vowel longer" (seat /siːt/, feel /fiːl/), while /ɪ/ is short and relaxed (sit /sɪt/, fill /fɪl/).',
+      ku: 'تێبینی دەربڕینی کتێبی مامۆستا (ل. ٣٥): دوو خاڵەکە (ː) لە /iː/ واتە دەنگەکە درێژ بکەرەوە (feel /fiːl/)، بەڵام /ɪ/ کورت و خێرایە (fill /fɪl/).',
+      ar: 'نصيحة النطق من كتاب المدرس (ص ٣٥): النقطتان (ː) في /iː/ تعنيان إطالة الصوت (feel /fiːl/)، بينما /ɪ/ قصيرة وسريعة (fill /fɪl/).',
+    },
     explanation: {
       en: 'Lesson 1.6 equips you with 36 speaking words for discussing education systems (compulsory, curriculum, drop a subject, mixed vs single-sex, punishment vs reward, sit/take/set an exam, treat as adults). Also learn to read phonetic transcriptions between slashes (/sɪt/ = sit, /fiː/ = fee).',
       ku: 'وانەی ١.٦ سی و شەش وشەی قسەکردن لەسەر سیستەمی خوێندن فێرت دەکات وەک compulsory، mixed، single-sex، sit/take an exam، treat. هەروەها فێرت دەکات چۆن خوێندنەوەی فۆنەتیکی ناو فەرهەنگ بخوێنیتەوە.',
@@ -302,7 +447,29 @@ export const LESSONS = [
     subtitle: { en: 'Syllable Counting, UK School Table & Model Talk', ku: 'ژماردنی بڕگەکان، خشتەی قوتابخانەکانی بەریتانیا و وتاری نموونەیی', ar: 'عدّ المقاطع وجدول المدارس البريطانية والحديث النموذجي' },
     photos: ['./media/images/girl_reading.jpg'],
     smartboardId: 'speaking-systems',
-    audioIds: ['1.18', '1.19', '1.20'],
+    audioIds: ['1.18', '1.19', '1.20', '1.21'],
+    objectives: {
+      en: [
+        'Count syllables and place word stress accurately in education words.',
+        'Deliver a short two-part talk: General UK/Kurdistan education facts (Present Simple) + Personal school history (Past Simple).',
+        'Stress important content words (nouns & adjectives) louder and slower than grammar words.',
+      ],
+      ku: [
+        'ژماردنی بڕگەکان و دانانی جەختی دروست لەسەر وشەکانی خوێندن.',
+        'پێشکەشکردنی وتارێکی دوو بەشی: ڕاستی گشتی سیستەمی خوێندن + مێژووی قوتابخانەی خۆت.',
+        'جەختکردنە سەر وشە گرنگەکان (ناو و ئاوەڵناو) بە دەنگی بەرزتر و هێواشتر.',
+      ],
+      ar: [
+        'عدّ المقاطع الصوتية وتطبيق النبر الصحيح في مفردات التعليم.',
+        'تقديم حديث قصير من جزأين: حقائق عامة (مضارع بسيط) وتجربة شخصية (ماضٍ بسيط).',
+        'تشديد الكلمات المفتاحية (الأسماء والصفات) بصوت أوضح وأبطأ من حروف الجر.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Speaking Technique (p. 37): English speakers say important content words (nouns, verbs, adjectives) LOUDER, SLOWER, and with HIGHER intonation — while prepositions and articles (at, in, a, the) are quieter and faster! Listen to newly added Track 1.21 (Part 2 Personal School History) below.',
+      ku: 'تەکنیکی قسەکردنی کتێبی مامۆستا (ل. ٣٧): ئینگلیزیزمانەکان وشە گرنگەکان (ناو و ئاوەڵناو) بەرزتر و هێواشتر دەڵێن، بەڵام ئامرازەکان (at, in, the) نزمتر و خێراتر! گوێ لە تراکی ١.٢١ی نوێ بگرە لە خوارەوە.',
+      ar: 'تقنية التحدث من كتاب المدرس (ص ٣٧): يُنطق المتحدثون الكلمات الأساسية (الأسماء والصفات) بصوت أعلى وأبطأ وبنبرة مرتفعة، بينما تكون حروف الجر وأدوات التعريف أسرع وأهدأ! استمع للمسار 1.21 الجديد أدناه.',
+    },
     explanation: {
       en: 'Study how a British student organizes a short seminar talk about education: first general facts about UK schools (Nursery 3–5, Primary 5–11, Secondary 11–16 with GCSEs, Sixth Form 16–18 with A levels) in Present Simple, followed by his personal history in Past Simple. Then prepare your own short talk about Kurdistan’s education system!',
       ku: 'فێربە قوتابییەکی بەریتانی چۆن وتارێک ڕێکدەخات: سەرەتا ڕاستییە گشتییەکان دەربارەی ٤ جۆری قوتابخانەی بەریتانیا بە Present Simple، پاشان ئەزموونی خۆی بە Past Simple. پاشان وتارێک لەسەر سیستەمی خوێندنی کوردستان ئامادە بکە!',
@@ -332,6 +499,25 @@ export const LESSONS = [
     photos: ['./media/images/cover_classroom.jpg'],
     smartboardId: 'speaking-systems',
     audioIds: [],
+    objectives: {
+      en: [
+        'Ask natural clarification questions about unknown words, abbreviations, and verb collocations in class.',
+        'Use the exact collocations: TAKE an exam (not make) and DO an assignment.',
+      ],
+      ku: [
+        'پرسیارکردنی سروشتی لە پۆلدا دەربارەی وشەی نوێ و کورتکراوەکان و هاوڕێیەتی کردارەکان.',
+        'بەکارهێنانی هاوڕێیەتی دروست: TAKE an exam و DO an assignment.',
+      ],
+      ar: [
+        'طرح أسئلة طبيعية للاستفسار عن الكلمات والاختصارات الجديدة في الصف.',
+        'استخدام المتلازمات الصحيحة: TAKE an exam و DO an assignment.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Tip (p. 38): Memorize all 6 question frames ("What’s a...?", "What does ... mean?", "Why is it called...?") — lecturers love students who ask clear questions in English!',
+      ku: 'ئامۆژگاری کتێبی مامۆستا (ل. ٣٨): ئەم ٦ قاڵبە پرسیارە لەبەر بکە — مامۆستایانی زانکۆ زۆر ڕێز لەو قوتابیانە دەگرن کە بە ئینگلیزی پرسیاری ڕوون دەکەن!',
+      ar: 'نصيحة كتاب المدرس (ص ٣٨): احفظ قوالب الأسئلة الستة هذه؛ فالمحاضرون يقدّرون الطلبة الذين يطرحون أسئلة واضحة باللغة الإنجليزية.',
+    },
     explanation: {
       en: 'Never be shy to ask your lecturer or classmates about new English words! Master these 6 natural patterns: "What’s a ...?", "What does GCSE mean?", "Does primary mean first?", "What are A levels?", "Why is it called sixth form?", and "Do you take an exam or make an exam?" (Remember: TAKE exams, DO assignments!).',
       ku: 'هەرگیز شەرم مەکە لە پرسیارکردن دەربارەی وشەی نوێ! ئەم ٦ شێوازە فێربە: What’s a...؟ What does ... mean؟ Does ... mean ...؟ Why is it called ...؟ و لەبیرت بێت: TAKE an exam و DO an assignment!',
@@ -377,17 +563,40 @@ export const LESSONS = [
       ['fill', 'feel'], ['still', 'steal'], ['will', 'wheel'], ['list', 'least'], ['ill', 'eel'],
       ['sit', 'seat'], ['this', 'these'], ['hill', "he'll"], ['his', "he's"], ['is he', 'easy'],
     ],
+    objectives: {
+      en: [
+        'Organize a seminar talk cleanly: General Facts FIRST (G1–G4), then Personal Experience (P1–P5) in chronological order.',
+        'Choose Present Simple for general facts and Past Simple for personal finished history.',
+      ],
+      ku: [
+        'ڕێکخستنی وتاری سیمینار: سەرەتا ڕاستییە گشتییەکان (G1–G4) پاشان ئەزموونی کەسی (P1–P5) بە ڕیزبەندی کاتی.',
+        'هەڵبژاردنی Present Simple بۆ ڕاستی گشتی و Past Simple بۆ ئەزموونی ڕابردوو.',
+      ],
+      ar: [
+        'تنظيم الحديث الأكاديمي: الحقائق العامة أولاً (G1–G4) ثم التجارب الشخصية (P1–P5) بترتيب زمني.',
+        'اختيار المضارع البسيط للحقائق والماضي البسيط للتجارب السابقة.',
+      ],
+    },
+    teacherTip: {
+      en: 'Official Teacher’s Book Exact Drama Order (p. 40): G1 Drama is a very important subject → G2 Children learn a lot about themselves in Drama → G3 Most secondary schools in Britain have Drama classes → G4 Some children take examinations in Drama at GCSE or A level → P1 I took Drama for GCSE → P2 We did a lot of drama games, and we put on a play every term → P3 I was the main person in one of the plays → P4 I wasn’t very good, but I had a lot of fun → P5 I got a good pass in the examination.',
+      ku: 'ڕیزبەندی فەرمی کتێبی مامۆستا بۆ وتاری Drama (ل. ٤٠): سەرەتا ٤ ڕستەی گشتی (G1–G4 بە Present Simple) پاشان ٥ ڕستەی ئەزموونی کەسی (P1–P5 بە Past Simple). هەمیشە لە گشتییەوە بچۆ بۆ تایبەت!',
+      ar: 'الترتيب الرسمي من كتاب المدرس لمثال الدراما (ص ٤٠): ٤ جمل حقائق عامة (G1–G4) بالمضارع البسيط، تليها ٥ جمل تجربة شخصية (P1–P5) بالماضي البسيط بترتيب زمني متسلسل.',
+    },
     vocabLesson: '1.6',
     exercises: [
       {
         type: 'mcq',
-        title: { en: 'Exercise B3: Classify Each Drama Sentence — General Fact (G) or Personal Experience (P)?', ku: 'ڕاهێنانی B3: هەر ڕستەیەک دیاری بکە — ڕاستی گشتی (G) یان ئەزموونی کەسی (P)؟', ar: 'التمرين B3: صنّف كل جملة — حقيقة عامة (G) أم تجربة شخصية (P)؟' },
+        title: { en: 'Exercise B3: Classify All 9 Official Drama Sentences — General Fact (G) or Personal Experience (P)?', ku: 'ڕاهێنانی B3: هەر ٩ ڕستەکەی Drama پۆلێن بکە — ڕاستی گشتی (G) یان ئەزموونی کەسی (P)؟', ar: 'التمرين B3: صنّف الجمل التسع الرسمية — حقيقة عامة (G) أم تجربة شخصية (P)؟' },
         items: [
-          { q: '"Drama is a very important subject."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 0 },
-          { q: '"Most secondary schools in Britain have Drama classes."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 0 },
-          { q: '"I took Drama for GCSE."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 1 },
-          { q: '"We did a lot of drama games, and we put on a play every term."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 1 },
-          { q: '"I got a good pass in the examination."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 1 },
+          { q: '1. "Drama is a very important subject."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 0 },
+          { q: '2. "Children learn a lot about themselves in Drama."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 0 },
+          { q: '3. "Most secondary schools in Britain have Drama classes."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 0 },
+          { q: '4. "Some children take examinations in Drama at GCSE or A level."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 0 },
+          { q: '5. "I took Drama for GCSE."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 1 },
+          { q: '6. "We did a lot of drama games, and we put on a play every term."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 1 },
+          { q: '7. "I was the main person in one of the plays."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 1 },
+          { q: '8. "I wasn’t very good, but I had a lot of fun."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 1 },
+          { q: '9. "I got a good pass in the examination."', options: ['G — General Fact (Present Simple)', 'P — Personal Experience (Past Simple)'], answer: 1 },
         ],
       },
     ],
@@ -402,6 +611,38 @@ export const LESSONS = [
     photos: [],
     smartboardId: 'speaking-systems',
     audioIds: [],
+    objectives: {
+      en: [
+        'Use the verb "be" (is/are/was/were + complement) accurately in Present and Past Simple.',
+        'Master key irregular past verbs from Lesson 1.9: begin→began, take→took, mean→meant, leave→left.',
+      ],
+      ku: [
+        'بەکارهێنانی دروستی کرداری be (is/are/was/were + تەواوکەر) لە ڕانەبردوو و ڕابردووی سادەدا.',
+        'لەبەرکردنی کردارە ناڕێکە گرنگەکانی وانەی ١.٩: begin→began, take→took, mean→meant, leave→left.',
+      ],
+      ar: [
+        'استخدام فعل الكينونة be مع المكمّل بدقة في المضارع والماضي البسيط.',
+        'إتقان الأفعال الشاذة الأساسية من الدرس 1.9: begin→began, take→took, mean→meant, leave→left.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Note (p. 41): Notice that "be" takes a COMPLEMENT ("Education is compulsory"), while other verbs take an OBJECT ("Students take national exams"). Never mix "aren’t/wasn’t" with main base verbs!',
+      ku: 'تێبینی کتێبی مامۆستا (ل. ٤١): کرداری be تەواوکەر وەردەگرێت، کردارەکانی تر بەرکار وەردەگرن. هەرگیز aren’t یان wasn’t لە پێش کرداری سادە مەنووسە!',
+      ar: 'ملاحظة كتاب المدرس (ص ٤١): فعل be يأخذ مكمّلاً (Complement)، بينما تأخذ الأفعال الأخرى مفعولاً به (Object). لا تستخدم aren’t/wasn’t أبداً قبل الفعل المجرد!',
+    },
+    referenceTable: {
+      title: { en: 'Official Irregular Past Verbs (Teacher’s Book p. 41)', ku: 'خشتەی فەرمی کردارە ناڕێکەکان (کتێبی مامۆستا ل. ٤١)', ar: 'جدول الأفعال الشاذة الرسمية (كتاب المدرس ص 41)' },
+      headers: ['Base Form (Present)', 'Past Simple (V2)', 'Academic Example'],
+      rows: [
+        ['be (am / is / are)', 'was / were', 'I was good at primary school; the exams were fair.'],
+        ['begin', 'began', 'The academic year began in October.'],
+        ['take', 'took', 'I took ten GCSEs and three A levels.'],
+        ['mean', 'meant', 'Going to university meant living away from home.'],
+        ['leave', 'left', 'I didn’t leave school at 16; I left at 18.'],
+        ['go', 'went', 'I went to secondary school in Erbil.'],
+        ['have / get', 'had / got', 'I had a lot of fun and got a good pass.'],
+      ],
+    },
     explanation: {
       en: 'In English, every sentence uses either the verb BE (is/are/was/were + complement) or OTHER VERBS (begin/lasts/don’t take/started/took/didn’t leave + object). Use Present Simple to describe Kurdistan’s education system today, and Past Simple to describe your own school years!',
       ku: 'لە ئینگلیزیدا دوو جۆر کردار هەیە: کرداری be (is/are/was/were) و کردارەکانی تر (begin/lasts/started/took). Present Simple بۆ وەسفکردنی سیستەمی خوێندنی کوردستان ئێستا، و Past Simple بۆ باسکردنی ساڵانی قوتابخانەی خۆت.',
@@ -434,6 +675,37 @@ export const LESSONS = [
     photos: ['./media/images/good_teacher.jpg', './media/images/bad_teacher.jpg'],
     smartboardId: 'speaking-systems',
     audioIds: [],
+    objectives: {
+      en: [
+        'Contrast qualities of good teachers vs bad teachers using accurate academic phrases.',
+        'Deliver Assignment 1: A structured 2-part talk (General qualities in Present Simple + Best teacher you had in Past Simple).',
+      ],
+      ku: [
+        'بەراوردکردنی سیفەتەکانی مامۆستای باش و مامۆستای خراپ بە دەستەواژەی ئەکادیمی ورد.',
+        'پێشکەشکردنی ئەرکی ١: وتارێکی دوو بەشی (سیفەتی گشتی بە Present Simple + باشترین مامۆستات بە Past Simple).',
+      ],
+      ar: [
+        'المقارنة بين صفات المعلم الجيد والسيئ باستخدام تعبيرات أكاديمية دقيقة.',
+        'تقديم حديث التكليف ١: صفات المعلم الجيد (مضارع بسيط) ثم أفضل معلم درّسك (ماضٍ بسيط).',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Rubric Reminder (p. 17 & p. 42): When presenting your talk, look up from your notes, make eye contact, speak loudly at a steady pace, introduce your topic clearly, and finish with a short conclusion!',
+      ku: 'ئامۆژگاری کتێبی مامۆستا (ل. ١٧ و ٤٢): لە کاتی وتارەکەت سەیری چاوی گوێگران بکە، تەنها لە کاغەز مەخوێنەرەوە، بە دەنگی ڕوون و خێرایی گونجاو قسە بکە و پێشەکی و کۆتایی هەبێت!',
+      ar: 'تذكير كتاب المدرس (ص ١٧ و ٤٢): أثناء إلقاء حديثك، ارفع نظرك عن الورقة، حافظ على التواصل البصري، تحدث بصوت واضح، وابدأ بمقدمة واختم بخاتمة موجزة.',
+    },
+    referenceTable: {
+      title: { en: 'Official Good Teachers vs Bad Teachers Table (Teacher’s Book p. 42)', ku: 'خشتەی فەرمی مامۆستای باش بەرامبەر مامۆستای خراپ (کتێبی مامۆستا ل. ٤٢)', ar: 'الجدول الرسمي لصفات المعلم الجيد مقابل السيئ (كتاب المدرس ص 42)' },
+      headers: ['Good Teachers (✓)', 'Bad Teachers (✗)'],
+      rows: [
+        ['Keep order calmly and fairly', 'Get angry, shout, and lose control'],
+        ['Explain concepts clearly & answer questions', 'Do not explain clearly'],
+        ['Show enthusiasm for their subject', 'Seem bored or unprepared'],
+        ['Treat children/students as individuals', 'Belittle children and are sarcastic'],
+        ['Have a good sense of humour & make eye contact', 'Are unfair and give harsh punishments'],
+        ['Are patient, mark work, and return it quickly', 'Do not return marked work on time'],
+      ],
+    },
     explanation: {
       en: 'Combine everything from the Speaking section! Review /ɪ/ vs /iː/ (feel/ill, eat/eel, is he/his) and /b/ vs /p/ (bit/pit, buy/pie, cab/cap). Then analyze qualities of good teachers (keep order, patient, fair, treat students with respect, explain clearly) vs bad teachers (sarcastic, make fun of students, shout, unprepared), and record your Assignment 1 talk in the Speaking Studio!',
       ku: 'هەموو کارامەییەکانی قسەکردن کۆبکەرەوە! پێداچوونەوە بە دەنگەکان بکە، سیفەتەکانی مامۆستای باش (ڕێکخستنی پۆل، ڕێزگرتن، ڕوونکردنەوەی باش) و مامۆستای خراپ (گاڵتەکردن و تەوس / sarcastic) بەراورد بکە و وتارەکەت لە بەشی قسەکردن تۆمار بکە!',
@@ -463,6 +735,28 @@ export const LESSONS = [
     photos: [],
     smartboardId: 'reading-research',
     audioIds: [],
+    objectives: {
+      en: [
+        'Use 9 core computer & Internet terms (domain, search engine, portal, virus, link, password).',
+        'Distinguish Primary Research (your own experiments/data) from Secondary Research (books/articles).',
+        'Read English-English dictionary entries including stress marks (ˈ) and multiple parts of speech.',
+      ],
+      ku: [
+        'بەکارهێنانی ٩ وشەی سەرەکی کۆمپیوتەر و ئینتەرنێت.',
+        'جیاکردنەوەی توێژینەوەی سەرەتایی (Primary) لە لاوەکی (Secondary).',
+        'خوێندنەوەی مەدخەلی فەرهەنگی ئینگلیزی-ئینگلیزی و هێمای جەخت (ˈ).',
+      ],
+      ar: [
+        'استخدام مصطلحات الحاسوب والإنترنت التسعة بدقة.',
+        'التمييز بين البحث الأولي (تجاربك الخاصة) والبحث الثانوي (قراءة المصادر).',
+        'قراءة مداخل القاموس الإنجليزي وعلامة النبر (ˈ) وتعدد أقسام الكلام.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Dictionary Tip (p. 44): Many English two-syllable words change stress depending on part of speech! "REcord" (/ˈrekɔːd/) = noun, while "reCORD" (/rɪˈkɔːd/) = verb.',
+      ku: 'تێبینی کتێبی مامۆستا (ل. ٤٤): لە وشەی دوو بڕگەییدا جەختەکە مانا دەگۆڕێت: ˈrecord ناوە (تۆمار)، بەڵام reˈcord کردارە (تۆمارکردن).',
+      ar: 'نصيحة القاموس من كتاب المدرس (ص ٤٤): يتغير موضع النبر في بعض الكلمات حسب نوعها: ˈrecord اسم (سجل)، بينما reˈcord فعل (يسجّل).',
+    },
     explanation: {
       en: 'Lesson 1.11 teaches 38 reading & research words, including 9 essential computer terms (domain, search engine, Internet, webpage, website, portal, virus, link, password). It also explains Primary Research (doing experiments yourself and recording/analyzing data) vs Secondary Research (reading other people’s books and articles). Finally, learn how dictionary entries show part of speech (n/v/adj/adv), stress mark (\'), and multiple meanings (e.g., record as noun vs verb).',
       ku: 'وانەی ١.١١ سی و هەشت وشەی خوێندنەوە و توێژینەوە فێرت دەکات: ٩ وشەی کۆمپیوتەر و جیاوازی توێژینەوەی سەرەتایی (Primary: تاقیکردنەوەی خۆت) و لاوەکی (Secondary: خوێندنەوەی سەرچاوەی کەسانی تر). هەروەها چۆنیەتی خوێندنەوەی فەرهەنگ وەک وشەی record کە وەک ناو و کردار دەنگی دەگۆڕێت.',
@@ -510,6 +804,25 @@ export const LESSONS = [
     photos: ['./media/images/cover_dorm.jpg', './media/images/teacher_students.jpg', './media/images/library_students.jpg', './media/images/life_woman.jpg'],
     smartboardId: 'reading-research',
     audioIds: [],
+    objectives: {
+      en: [
+        'Predict article content using headings and visual layout before reading in detail.',
+        'Extract practical advice for freshers across 5 areas of university life and deduce word meaning in context.',
+      ],
+      ku: [
+        'پێشبینیکردنی ناوەڕۆکی وتار بە سەردێڕ و وێنەکان پێش خوێندنەوەی ورد.',
+        'دەرهێنانی ئامۆژگارییە کردارییەکانی ٥ بەشەکەی ژیانی زانکۆ و دۆزینەوەی مانای وشە لە ناو دەقدا.',
+      ],
+      ar: [
+        'التنبؤ بمحتوى المقال من العناوين والصور قبل القراءة التفصيلية.',
+        'استخلاص نصائح الحياة الجامعية الخمس واستنتاج معاني المفردات من السياق.',
+      ],
+    },
+    teacherTip: {
+      en: 'Official Teacher’s Book Model Notes & Critical Thinking (p. 45): Rule of thumb for university success = 2 hours of private study for EVERY 1 hour of lecture! Official Critical Thinking Essay Practice: "Schools are like prisons. Discuss." (Research facts, compare viewpoints, then give your informed opinion!)',
+      ku: 'تێبینی فەرمی کتێبی مامۆستا (ل. ٤٥): یاسای سەرکەوتنی زانکۆ = بۆ هەر ١ کاتژمێر وانەی پۆل، ٢ کاتژمێر خوێندنی تایبەتی خۆت بکە! بابەتی فەرمی بیرکردنەوەی ڕەخنەگرانە: "Schools are like prisons. Discuss."',
+      ar: 'ملاحظات كتاب المدرس الرسمية (ص ٤٥): قاعدة النجاح الجامعي = ساعتان من الدراسة الذاتية مقابل كل ساعة محاضرة! وموضوع التفكير النقدي الرسمي للتدريب: "Schools are like prisons. Discuss."',
+    },
     explanation: {
       en: 'Read the 5-section magazine article "Life ... at university" carefully. Notice how every section starts with a clear heading describing how university life differs from school life, followed by practical advice using imperatives. Click any underlined word to hear it and see its Kurdish & Arabic meaning!',
       ku: 'وتاری پێنج بەشەکەی "Life ... at university" بخوێنەرەوە. سەرنج بدە هەر بەشێک بە سەردێڕێک دەستپێدەکات کە جیاوازی زانکۆ و قوتابخانە ڕوون دەکاتەوە. کلیک لەسەر هەر وشەیەکی ژێرهێڵکراو بکە بۆ بیستنی دەنگ و بینینی مانا کوردی و عەرەبییەکەی!',
@@ -554,6 +867,28 @@ export const LESSONS = [
     photos: [],
     smartboardId: 'reading-research',
     audioIds: [],
+    objectives: {
+      en: [
+        'Prepare effectively before reading leaflets by scanning headings and introductory sentences.',
+        'Recognize imperatives and strong modal "must" used for advice and technical instructions.',
+        'Master 10 essential academic verb-noun collocations from Theme 1.',
+      ],
+      ku: [
+        'ئامادەکاری پێش خوێندنەوە بە سەیرکردنی سەردێڕ و پەرەگرافی یەکەم.',
+        'ناسینەوەی فەرمان و کرداری must بۆ ئامۆژگاری و ڕێنمایی توند.',
+        'فێربوونی ١٠ هاوڕێیەتی سەرەکی کردار و ناو لە یەکەی یەکەمدا.',
+      ],
+      ar: [
+        'الاستعداد للقراءة بفحص العناوين والفقرة الافتتاحية للتنبؤ بالمحتوى.',
+        'تمييز صيغة الأمر والفعل must في النصائح القوية والتعليمات.',
+        'إتقان ١٠ متلازمات أكاديمية أساسية (فعل + اسم).',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Note (p. 46): Notice that "must" is used in leaflets for VERY strong advice or strict rules (e.g., "You must attend all lectures"), while bare imperatives give direct steps ("Switch on the projector").',
+      ku: 'تێبینی کتێبی مامۆستا (ل. ٤٦): وشەی must لە بڵاوکراوە زانکۆییەکاندا بۆ ئامۆژگاری زۆر بەهێز و یاسای ناچاری بەکاردێت، بەڵام فەرمانی سادە بۆ هەنگاوە ڕاستەوخۆکانە.',
+      ar: 'ملاحظة كتاب المدرس (ص ٤٦): تُستخدم must في النشرات الجامعية للنصائح القوية جداً أو التعليمات الإلزامية، بينما تُستخدم صيغة الأمر للخطوات المباشرة.',
+    },
     explanation: {
       en: 'Skills Check 1 (Preparing to read): (1) Read the title/heading and ask "What information is in this text?" (2) Read the introduction/first paragraph and check "Is my prediction correct?" Skills Check 2: Imperative verbs signal both ADVICE ("Buy a calendar. Don’t worry.") and INSTRUCTIONS ("Switch on the device.").',
       ku: 'پشکنینی کارامەیی ١: پێش خوێندنەوە، سەرەتا سەردێڕ و پەرەگرافی یەکەم بخوێنەرەوە بۆ پێشبینیکردن. پشکنینی کارامەیی ٢: فەرمان (Imperative) بۆ ئامۆژگاری (Buy a calendar) و ڕێنمایی (Switch on the device) بەکاردێت.',
@@ -572,6 +907,22 @@ export const LESSONS = [
           { left: '5. IMPORTANT NOTICE: Portable Electrical Equipment', right: 'Inspection day: leave electrical items on your desk (£1.10 each).' },
         ],
       },
+      {
+        type: 'match',
+        title: { en: 'Teacher’s Book Extra: 10 Core Academic Verb-Noun Collocations (p. 46)', ku: 'ڕاهێنانی کتێبی مامۆستا: ١٠ هاوڕێیەتی کردار و ناو (ل. ٤٦)', ar: 'تمرين كتاب المدرس: ١٠ متلازمات أكاديمية أساسية (ص 46)' },
+        pairs: [
+          { left: '1. manage', right: 'your life' },
+          { left: '2. eat', right: 'healthily' },
+          { left: '3. respect', right: 'fellow students' },
+          { left: '4. do', right: 'research' },
+          { left: '5. miss', right: 'deadlines' },
+          { left: '6. spend', right: 'time studying' },
+          { left: '7. think', right: 'critically' },
+          { left: '8. listen to', right: 'lectures' },
+          { left: '9. participate in', right: 'tutorials' },
+          { left: '10. write', right: 'essays' },
+        ],
+      },
     ],
   },
 
@@ -584,6 +935,39 @@ export const LESSONS = [
     photos: ['./media/images/laptop_man.jpg'],
     smartboardId: 'reading-research',
     audioIds: [],
+    objectives: {
+      en: [
+        'Form positive and negative imperatives (Base verb / Always / Don’t / Never) for Internet safety advice.',
+        'Distinguish present time markers from past time markers immediately when reading academic texts.',
+      ],
+      ku: [
+        'دروستکردنی ڕستەی فەرمانی ئەرێنی و نەرێنی بۆ ئامۆژگاری سەلامەتی ئینتەرنێت.',
+        'جیاکردنەوەی خێرای دەستەواژە کاتییەکانی ئێستا و ڕابردوو لە کاتی خوێندنەوەدا.',
+      ],
+      ar: [
+        'صياغة جمل الأمر الإيجابية والسلبية لنصائح أمان الإنترنت.',
+        'تمييز مؤشرات الزمن الحاضر والماضي بسرعة عند قراءة النصوص الأكاديمية.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Grammar Tip (p. 47): When a sentence starts with a time phrase like "At one time," or "Nowadays,", put a comma after it — it immediately tells the reader which tense to expect!',
+      ku: 'ئامۆژگاری کتێبی مامۆستا (ل. ٤٧): کاتێک دەستەواژەی کات لە سەرەتای ڕستە دێت (وەک Nowadays, یان At one time,)، کۆما دوای دادەنێین و یەکسەر کاتی کردارەکە دیاری دەکات!',
+      ar: 'نصيحة كتاب المدرس (ص ٤٧): عند بدء الجملة بعبارة زمنية مثل Nowadays, أو At one time, نضع فاصلة بعدها لتوجيه القارئ فوراً لزمن الجملة!',
+    },
+    referenceTable: {
+      title: { en: '8 Official Internet Safety Advice Models (Teacher’s Book p. 47)', ku: '٨ ڕستەی فەرمی سەلامەتی ئینتەرنێت (کتێبی مامۆستا ل. ٤٧)', ar: '٨ جمل نموذجية رسمية لأمان الإنترنت (كتاب المدرس ص 47)' },
+      headers: ['Rule #', 'Official Imperative Model Advice'],
+      rows: [
+        ['1', 'Always protect your computer with up-to-date anti-virus software.'],
+        ['2', 'Never give your password or personal details to strangers online.'],
+        ['3', 'Don’t open email attachments from people you do not know.'],
+        ['4', 'Always change your passwords regularly and keep them secret.'],
+        ['5', 'Don’t click on suspicious links or pop-up advertisements.'],
+        ['6', 'Never download software from untrusted websites.'],
+        ['7', 'Always log out of your university email account on public computers.'],
+        ['8', 'Don’t share your bank or credit card information on unencrypted sites.'],
+      ],
+    },
     explanation: {
       en: 'Imperatives have no subject (Relax! / Buy a calendar / Don’t worry! / Never use their possessions). Time phrases at the beginning or end of a sentence immediately tell you whether the writer is talking about the PRESENT (Now, Nowadays, Currently, At the moment, At the present time) or the PAST (At one time, At that time, In her childhood, In the 20th century, Last week, Then, Yesterday).',
       ku: 'فەرمان بکەری نییە و بە کرداری سادە یان Don’t / Never دەستپێدەکات. دەستەواژە کاتییەکان کاتی ڕستەکە دیاری دەکەن: ئێستا (Now, Nowadays, Currently, At the moment) یان ڕابردوو (At one time, In the past, Then, Last week, Yesterday).',
@@ -614,10 +998,29 @@ export const LESSONS = [
     photos: ['./media/images/library_smiling.jpg'],
     smartboardId: 'reading-research',
     audioIds: [],
+    objectives: {
+      en: [
+        'Evaluate university research sources: library vs Internet, .ac/.edu/.org/.gov vs .com/~ and Wikipedia.',
+        'Classify every sentence in "Avoid plagiarism" by function: General Fact (GF), Past (PAST), Present (PRES), or Advice (ADV).',
+      ],
+      ku: [
+        'هەڵسەنگاندنی سەرچاوەکانی توێژینەوە: کتێبخانە، دۆمەینە زانستییەکان (.ac/.edu/.org/.gov) و دوورکەوتنەوە لە ویکیپیدیا.',
+        'پۆلێنکردنی ڕستەکانی بڕگەی "Avoid plagiarism" بەپێی ئەرک: GF (ڕاستی گشتی)، PAST (ڕابردوو)، PRES (ئێستا)، ADV (ئامۆژگاری).',
+      ],
+      ar: [
+        'تقييم مصادر البحث الجامعي: المكتبة، النطاقات الأكاديمية (.ac/.edu/.org/.gov)، وتجنب ويكيبيديا كمصدر أساسي.',
+        'تصنيف جمل فقرة تجنب الانتحال حسب وظيفتها: حقيقة عامة (GF)، ماضٍ (PAST)، حاضر (PRES)، نصيحة (ADV).',
+      ],
+    },
+    teacherTip: {
+      en: 'Official Teacher’s Book Corrections (Ex C, p. 49): (c) "Never use the Internet" → FALSE: Use the Internet if you can’t find good books! (f) "Don’t read sites with .org or .gov" → FALSE: These are good sites after .ac or .edu! (g) "Always start with Wikipedia" → FALSE: Never use Wikipedia as an academic source!',
+      ku: 'ڕاستکردنەوە فەرمییەکانی کتێبی مامۆستا (ڕاهێنانی C، ل. ٤٩): ئینتەرنێت بەکاربهێنە ئەگەر کتێبی گونجاوت دەستنەکەوت؛ سایتەکانی .org و .gov باشن دوای .ac و .edu؛ بەڵام هەرگیز بە Wikipedia دەست پێ مەکە وەک سەرچاوەی ئەکادیمی!',
+      ar: 'التصحيحات الرسمية من كتاب المدرس (التمرين C، ص ٤٩): يمكنك استخدام الإنترنت إذا لم تجد كتباً مناسبة؛ نطاقات .org و .gov جيدة بعد .ac و .edu؛ لكن لا تبدأ أبداً بويكيبيديا كمصدر أكاديمي!',
+    },
     explanation: {
-      en: 'Read the full 4-section guide "Research at university" and verify each piece of advice! Remember: (1) Go to the library if possible because books are checked and organized, (2) Use academic domains (.ac, .edu, .org, .gov) and beware commercial (.com/.co.uk) or private (~) sites, (3) Use more than one source and record full URLs & dates, (4) Avoid plagiarism — never cut and paste; always report ideas in your own words!',
-      ku: 'وتاری "Research at university" بخوێنەرەوە و ٤ یاساکە بزانە: ١. ئەگەر کرا بچۆ کتێبخانە. ٢. سەرچاوە ئەکادیمییەکان (.ac, .edu, .org, .gov) بەکاربهێنە. ٣. زیاتر لە سەرچاوەیەک بەکاربهێنە و ناونیشان و بەرواریان تۆمار بکە. ٤. دووربکەوە لە دزی زانستی (Plagiarism) و بە وشەی خۆت بنووسە.',
-      ar: 'اقرأ مقال البحث الجامعي وتذكر القواعد الأربع: اذهب للمكتبة إن أمكن، استخدم النطاقات الأكاديمية (.ac, .edu, .org, .gov)، اعتمد أكثر من مصدر مع توثيق الروابط، وتجنب الانتحال العلمي تماماً.',
+      en: 'Read the full 4-section guide "Research at university" — including the exact verbatim Teacher’s Book text for Section 4 (Avoid plagiarism: Latin "steal or kidnap", the 2001 American university case where 158 cases were found and 48 students had to leave!). Master the GF / PAST / PRES / ADV sentence-function tags.',
+      ku: 'وتاری "Research at university" بخوێنەرەوە لەگەڵ دەقی وردی کتێبی مامۆستا بۆ بەشی ٤ (پلاجیاریزم لە لاتینییەوە هاتووە بە واتای دزین یان ڕفاندن؛ لە ساڵی ٢٠٠١ لە زانکۆیەکی ئەمریکی ١٥٨ حاڵەت دۆزرایەوە و ٤٨ قوتابی دەرکران!).',
+      ar: 'اقرأ مقال البحث الجامعي مع النص الحرفي الرسمي من كتاب المدرس للقسم ٤ (الانتحال مشتق من اللاتينية بمعنى السرقة؛ وفي عام ٢٠٠١ كُشفت ١٥٨ حالة بجامعة أمريكية ففُصل ٤٨ طالباً!).',
     },
     readingPassage: {
       heading: 'Research at university',
@@ -625,21 +1028,23 @@ export const LESSONS = [
       sections: [
         { num: 1, title: '1. Go to the library', body: 'Go to the library if possible before searching online. A university library is well organized, the information in academic books and journals is checked by experts, and the librarian can help you find accurate sources quickly.' },
         { num: 2, title: '2. Use academic sources', body: 'When you use the Internet, evaluate search engine results carefully. Do not rely on commercial websites ending in .com or .co.uk, or private personal pages with a tilde (~) in the URL. Instead, prefer academic and non-commercial domains such as .ac, .edu, .org, and .gov.' },
-        { num: 3, title: '3. Use more than one source', body: 'Never rely on only one website or start blindly with Wikipedia. Check at least two or three reliable academic sources to make sure your facts are accurate and complete. Take notes in your own words and always record the complete URL and the date you read each webpage.' },
-        { num: 4, title: '4. Avoid plagiarism', body: 'Plagiarism is copying another writer’s words or ideas without permission or credit. In the past, it was harder for lecturers to notice copied paragraphs. Nowadays, universities use powerful computer programs to detect plagiarism automatically. Never cut and paste from websites — always report information in your own words, or you may fail your assignment!' },
+        { num: 3, title: '3. Use more than one source', body: 'Never rely on only one website or start with Wikipedia. Check at least two or three reliable academic sources to make sure your facts are accurate and complete. Take notes in your own words and always record the complete URL and the date you read each webpage.' },
+        { num: 4, title: '4. Avoid plagiarism (Exact Textbook & Teacher’s Book Text)', body: 'Plagiarism is copying work. The word comes from Latin. It means to "steal or kidnap". At one time, students took paragraphs from webpages. Lecturers accepted their work. But in 2001, a lecturer at an American university checked student assignments. He had a new computer program. He found 158 cases of plagiarism. Forty-eight students had to leave the university. Nowadays, all university lecturers use computer programs. They find plagiarism easily. Don’t cut and paste from websites! Sometimes, the lecturer gives no marks for an assignment with plagiarism. Sometimes, the university asks the student to leave.' },
       ],
     },
     vocabLesson: '1.11',
     exercises: [
       {
         type: 'mcq',
-        title: { en: 'Exercise C & D: Understanding Advice & Identifying Sentence Functions', ku: 'ڕاهێنانی C و D: تێگەیشتن لە ئامۆژگارییەکان و کاتی ڕستەکان', ar: 'التمرينان C و D: فهم النصائح وتمييز الأزمنة' },
+        title: { en: 'Exercises C & D: Official Teacher’s Book Advice Corrections & GF / PAST / PRES / ADV Tags (pp. 48–49)', ku: 'ڕاهێنانی C و D: ڕاستکردنەوەکانی کتێبی مامۆستا و پۆلێنی GF / PAST / PRES / ADV', ar: 'التمرينان C و D: تصحيحات كتاب المدرس وتصنيف الجمل GF / PAST / PRES / ADV' },
         items: [
-          { q: 'Is "Never use the Internet" GOOD advice from the text?', options: ['True — never use it', 'False — you can use the Internet, but use academic domains (.ac, .edu, .org, .gov)'], answer: 1 },
-          { q: 'Is "Cut and paste interesting parts of websites" allowed?', options: ['Yes, it saves time', 'No! Never cut and paste — report information in your own words'], answer: 1 },
-          { q: 'Why does the writer advise going to the library if possible?', options: ['Because it is organized, checked, and the librarian can help you', 'Because websites are illegal', 'Because books have no URLs'], answer: 0 },
-          { q: 'In Section 4, what function does "In the past, it was harder for lecturers to notice..." have?', options: ['General Fact (GF)', 'Talk about the Past (PAST)', 'Give Advice (ADV)'], answer: 1 },
-          { q: 'In Section 4, what function does "Never cut and paste from websites" have?', options: ['Talk about the Past (PAST)', 'Talk about the Present (PRES)', 'Give Advice (ADV)'], answer: 2 },
+          { q: 'Ex C(c): Is "Never use the Internet" good advice?', options: ['True — never use it', 'False — Use the Internet if you can’t find good books'], answer: 1 },
+          { q: 'Ex C(f): Is "Don’t read sites with .org or .gov" correct?', options: ['True — avoid them', 'False — These are good sites after .ac or .edu'], answer: 1 },
+          { q: 'Ex C(g): Is "Always start with Wikipedia" good academic advice?', options: ['True — always use it', 'False — Never use this site as an academic source'], answer: 1 },
+          { q: 'Ex D: "Plagiarism is copying work. The word comes from Latin. It means to steal or kidnap."', options: ['GF — General Fact', 'PAST — Talk about the Past', 'PRES — Talk about the Present', 'ADV — Give Advice'], answer: 0 },
+          { q: 'Ex D: "At one time, students took paragraphs from webpages... In 2001, he found 158 cases of plagiarism. Forty-eight students had to leave."', options: ['GF — General Fact', 'PAST — Talk about the Past', 'PRES — Talk about the Present', 'ADV — Give Advice'], answer: 1 },
+          { q: 'Ex D: "Nowadays, all university lecturers use computer programs. They find plagiarism easily."', options: ['GF — General Fact', 'PAST — Talk about the Past', 'PRES — Talk about the Present', 'ADV — Give Advice'], answer: 2 },
+          { q: 'Ex D: "Don’t cut and paste from websites!"', options: ['GF — General Fact', 'PAST — Talk about the Past', 'PRES — Talk about the Present', 'ADV — Give Advice'], answer: 3 },
         ],
       },
     ],
@@ -687,6 +1092,25 @@ export const LESSONS = [
     photos: [],
     smartboardId: 'writing-statement',
     audioIds: [],
+    objectives: {
+      en: [
+        'Recognize silent letters in high-frequency English spelling (wrong, write, what, knife, know).',
+        'Use university-application vocabulary accurately and expand word-root families using a dictionary.',
+      ],
+      ku: [
+        'ناسینەوەی پیتە بێدەنگەکان (Silent Letters) لە ڕێنووسی ئینگلیزیدا (wrong, write, what, knife, know).',
+        'بەکارهێنانی وشەکانی فۆرمی زانکۆ و دۆزینەوەی خێزانی ڕەگی وشەکان لە فەرهەنگدا.',
+      ],
+      ar: [
+        'تمييز الحروف الصامتة في الإملاء الإنجليزي (wrong, write, what, knife, know).',
+        'استخدام مفردات التقديم الجامعي وبناء عائلات الكلمات من جذرها.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Spelling Alert (p. 51): Watch out for SILENT LETTERS! "w" is silent in wrong/write, "h" in what, and "k" in knife/know. Also note exact Book Answer for Ex B item 6: "You must also COMPLETE a Personal Statement"!',
+      ku: 'ئاگادارکردنەوەی ڕێنووسی کتێبی مامۆستا (ل. ٥١): ئاگات لە پیتە بێدەنگەکان بێت! پیتی w لە wrong/write و پیتی k لە knife/know ناخوێنرێنەوە. هەروەها لە ڕاهێنانی B بڕگەی ٦ وەڵامە وردەکەی کتێب وشەی complete ە.',
+      ar: 'تنبيه إملائي من كتاب المدرس (ص ٥١): انتبه للحروف الصامتة في wrong, write, what, knife, know! ولاحظ أن الإجابة الرسمية للبند 6 في التمرين B هي complete.',
+    },
     explanation: {
       en: 'Lesson 1.16 introduces 38 writing & university-application words (applicant, application, apply, applicable, qualification, referee, block capital, lower case, edit, rewrite). Notice how English dictionaries group words with the same root together (apply → applicant, application, applicable)!',
       ku: 'وانەی ١.١٦ سی و هەشت وشەی نووسین و پێشکەشکردن بۆ زانکۆ فێرت دەکات وەک application، qualification، referee، block capital. سەرنج بدە چۆن وشە هاوڕەگەکان لە فەرهەنگدا نزیک یەکن (apply, applicant, application, applicable).',
@@ -696,14 +1120,14 @@ export const LESSONS = [
     exercises: [
       {
         type: 'cloze',
-        title: { en: 'Exercise B: Complete "How do I get into a UK university?" (10 Gaps)', ku: 'ڕاهێنانی B: پڕکردنەوەی بڵاوکراوەی وەرگیران لە زانکۆی بەریتانی', ar: 'التمرين B: أكمل نشرة القبول في جامعة بريطانية' },
-        wordBank: ['application', 'details', 'qualifications', 'level', 'write', 'applying', 'experience', 'hobbies', 'referee'],
+        title: { en: 'Exercise B: Complete "How do I get into a UK university?" (Exact Teacher’s Book Key, p. 51)', ku: 'ڕاهێنانی B: پڕکردنەوەی بڵاوکراوەی وەرگیران لە زانکۆی بەریتانی (وەڵامی کتێبی مامۆستا)', ar: 'التمرين B: أكمل نشرة القبول في جامعة بريطانية (مفتاح كتاب المدرس)' },
+        wordBank: ['application', 'details', 'qualifications', 'level', 'complete', 'applying', 'experience', 'hobbies', 'referee'],
         items: [
           { before: '2. You must complete an', after: 'form, in paper or online.', answer: 'application' },
           { before: '3. The form asks for personal', after: ', such as name and address.', answer: 'details' },
           { before: '4. These details include information about your education and your', after: '.', answer: 'qualifications' },
           { before: '5. You must demonstrate that your language', after: 'is high enough.', answer: 'level' },
-          { before: '6. You must also', after: 'a Personal Statement.', answer: 'write' },
+          { before: '6. You must also', after: 'a Personal Statement.', answer: 'complete' },
           { before: '7. This statement tells the university your reasons for', after: 'for a particular course.', answer: 'applying' },
           { before: '8. You must also tell the university about any work', after: ', full-time or part-time.', answer: 'experience' },
           { before: '9. Admissions officers want to know about your', after: 'and interests.', answer: 'hobbies' },
@@ -732,6 +1156,35 @@ export const LESSONS = [
     photos: ['./media/images/grad_girls.jpg', './media/images/girls_football.jpg', './media/images/drama_play.jpg'],
     smartboardId: 'writing-statement',
     audioIds: [],
+    objectives: {
+      en: [
+        'Spot and avoid 5 real-world errors when completing official application forms.',
+        'Study the full official discourse structure of Olivia Amanda Martins’ Personal Statement.',
+      ],
+      ku: [
+        'دۆزینەوە و دوورکەوتنەوە لە ٥ هەڵەی باوی پڕکردنەوەی فۆرمی فەرمی داواکاری.',
+        'فێربوونی پێکهاتەی تەواوی وتاری کەسی ئۆلیڤیا ئاماندا مارتینز.',
+      ],
+      ar: [
+        'اكتشاف وتجنب الأخطاء الخمسة الشائعة عند تعبئة استمارات التقديم الرسمية.',
+        'دراسة البنية الرسمية الكاملة للبيان الشخصي لأوليفيا أماندا مارتينز.',
+      ],
+    },
+    teacherTip: {
+      en: 'Official Teacher’s Book Form Errors (p. 52): Ricardo made 5 errors: (1) wrote more than one letter per space, (2) did NOT use BLACK ink, (3) wrote inside the "Do not write in this space" column, (4) put crosses (✗) instead of ticks (✓) and marked TWO boxes instead of one, (5) wrote "20th October 85" instead of DD/MM/YYYY (20/10/1985)!',
+      ku: '٥ هەڵە فەرمییەکەی ڕیکاردۆ لە کتێبی مامۆستا (ل. ٥٢): زیاتر لە پیتێکی لە خانەیەک نووسیوە، قەڵەمی ڕەشی بەکارنەهێناوە، لە خانەی "Do not write in this space" نووسیویەتی، هێمای ✗ ی لە دوو چوارگۆشە داناوە لەجیاتی یەک ✓، و بەروارەکەی بە DD/MM/YYYY نەنووسیوە!',
+      ar: 'أخطاء ريكاردو الخمسة الرسمية من كتاب المدرس (ص ٥٢): كتب أكثر من حرف في المربع، لم يستخدم الحبر الأسود، كتب في عمود "Do not write in this space"، وضع علامة ✗ في مربعين بدلاً من ✓ واحدة، ولم يلتزم بصيغة التاريخ DD/MM/YYYY!',
+    },
+    readingPassage: {
+      heading: 'Official Model Personal Statement — Olivia Amanda Martins (Teacher’s Book p. 53)',
+      subheading: 'Study all 4 paragraphs carefully before writing your own in Lesson 1.20:',
+      sections: [
+        { num: 1, title: 'Personal Details & Course Choice', body: 'My name is Olivia Amanda Martins and I am eighteen years old. I am British. I was born in London on 15th April 1992. I am single. I live in Lymington on the south coast of England. I am applying for the BA course in Education. I want to study Education because I enjoy learning about this subject very much. I am particularly interested in primary education. I hope to become a primary teacher.' },
+        { num: 2, title: 'Previous Education (Past Simple)', body: 'I attended Pennington Primary School from September 1998 to July 2004. I went to Lymington Secondary School from September 2004 to July 2009. Then I enrolled at sixth form college.' },
+        { num: 3, title: 'Current Studies & Qualifications (Present Continuous + Past Simple)', body: 'I am studying at Brockenhurst Sixth Form College now. I started in September 2009. I am taking English, Psychology and Drama in the sixth form. At the end of secondary school, I obtained ten GCSEs in a wide range of subjects, including Maths, Biology and French. Next year, I hope to get a B in English and Psychology and a C in Drama. I am trained in first aid, and I also have a life-saving certificate.' },
+        { num: 4, title: 'Hobbies, Work Experience & Conclusion', body: 'At secondary school, I was the captain of the girls’ football team. Out of school, I go to Guides. I also participate in a local youth theatre. At the moment, I am working part-time for a local publishing company. I am doing research for a series of books for primary children. In conclusion, I am a hardworking student. I get on well with people of all kinds. I believe that primary teaching is the career for me because I like working with young children.' },
+      ],
+    },
     explanation: {
       en: 'In Exercise A (Page 32), look at Ricardo’s mistakes on the Sports Club form: (1) He crossed out Mr and Dr instead of deleting Mrs/Miss/Ms/Dr! (2) He wrote in cursive/lowercase instead of BLOCK CAPITALS, (3) He ticked TWO membership boxes instead of "Tick one", (4) He wrote "20th October 85" instead of DD/MM/YYYY (20/10/1985)! Then in Exercise C (Page 33), transfer Olivia Amanda Martins’ application details accurately into her Personal Statement.',
       ku: 'لە ڕاهێنانی A (لاپەڕە ٣٢) سەیری هەڵەکانی ڕیکاردۆ بکە: خەتی بەسەر Mr هێناوە لەجیاتی بەجێهێشتنی، بە پیتی گەورە (PRINT) نەینووسیوە، دوو چوارگۆشەی هەڵبژاردووە لەجیاتی یەک، و بەروارەکەی بە DD/MM/YYYY نەنووسیوە! پاشان لە لاپەڕە ٣٣ وتاری کەسی ئۆلیڤیا تەواو بکە.',
@@ -766,6 +1219,39 @@ export const LESSONS = [
     photos: ['./media/images/guitar_man.jpg'],
     smartboardId: 'writing-statement',
     audioIds: [],
+    objectives: {
+      en: [
+        'Spell words with the long /iː/ sound using all 5 patterns (e, ee, ea, ie, y).',
+        'Group all 16 of Pablo Juarez’s sentences accurately into the 8 Personal Statement paragraphs.',
+      ],
+      ku: [
+        'ڕێنووسی دروستی دەنگی درێژی /iː/ بە هەر ٥ شێوازەکە (e, ee, ea, ie, y).',
+        'دابەشکردنی هەر ١٦ ڕستەکەی پابلۆ خوارێز بەسەر ٨ پەرەگرافەکەی وتاری کەسیدا.',
+      ],
+      ar: [
+        'إتقان إملاء الصوت الطويل /iː/ بجميع أنماطه الخمسة (e, ee, ea, ie, y).',
+        'توزيع جمل بابلو خواريز الـ ١٦ بدقة على الفقرات الثماني للبيان الشخصي.',
+      ],
+    },
+    teacherTip: {
+      en: 'Official Teacher’s Book Answer Key (p. 54): Notice how every single paragraph in a Personal Statement has ONE clear job! Review the complete 16-sentence Pablo Juarez Official Paragraph Map below.',
+      ku: 'وەڵامی فەرمی کتێبی مامۆستا (ل. ٥٤): سەرنج بدە چۆن هەر پەرەگرافێک لە وتاری کەسیدا تەنها یەک بابەتی دیاریکراوی هەیە! خشتەی تەواوی هەر ١٦ ڕستەکەی پابلۆ خوارێز لە خوارەوە بخوێنەرەوە.',
+      ar: 'مفتاح الإجابات الرسمي من كتاب المدرس (ص ٥٤): لكل فقرة في البيان الشخصي موضوع واحد محدد! راجع خريطة الجمل الـ ١٦ الكاملة لبابلو خواريز أدناه.',
+    },
+    referenceTable: {
+      title: { en: 'Complete Official 16-Sentence Map: Pablo Juarez (Teacher’s Book p. 54)', ku: 'خشتەی فەرمی هەر ١٦ ڕستەکەی پابلۆ خوارێز و ژمارەی پەرەگرافەکان (ل. ٥٤)', ar: 'الخريطة الرسمية الكاملة لجمل بابلو خواريز الـ ١٦ (كتاب المدرس ص 54)' },
+      headers: ['Para #', 'Paragraph Topic', 'Pablo Juarez’s Official Sentences'],
+      rows: [
+        ['1', 'Personal details', 'My name is Pablo Juarez and I am Spanish. • I am married. • I live in Madrid.'],
+        ['2', 'Course + reasons', 'I am applying for the BA course in Engineering. • I am particularly interested in machines. • I want to become an engineer.'],
+        ['3', 'Schools in the past', 'I studied at the American School of Madrid.'],
+        ['4', 'School now / last finished', 'I am not studying at school now. • I finished school in July 2009.'],
+        ['5', 'Qualifications', 'I obtained the International Baccalaureate (IB) in 2009. • I scored 38 points in the IB.'],
+        ['6', 'Hobbies & interests', 'I enjoy playing the guitar and writing music. • I also participate in a small music group.'],
+        ['7', 'Work experience', 'I am working full-time as a sales assistant at the moment.'],
+        ['8', 'Conclusion', 'In conclusion, I always try hard in my studies. • I believe that engineering is the career for me because I like working with machines.'],
+      ],
+    },
     explanation: {
       en: 'Skills Check 1: Five main ways to spell the /iː/ sound — e (details), ee (degree, eighteen), ea (read, teach, mean, leave, increase), ie (achieve, believe), y (faculty, study). Skills Check 2: In English, put ALL information about ONE subject into the SAME paragraph! Practice sorting Pablo Juarez’s sentences into the 8 Personal Statement paragraphs.',
       ku: 'پشکنینی کارامەیی ١: پێنج شێوازی ڕێنووسی دەنگی /iː/ بریتین لە e, ee, ea, ie, y. پشکنینی کارامەیی ٢: هەموو زانیارییەکانی یەک بابەت بخەرە ناو یەک پەرەگرافەوە! ڕستەکانی پابلۆ خوارێز بەسەر ٨ پەرەگرافەکەدا دابەش بکە.',
@@ -797,6 +1283,25 @@ export const LESSONS = [
     photos: [],
     smartboardId: 'writing-statement',
     audioIds: [],
+    objectives: {
+      en: [
+        'Use Present Simple for general facts and verb patterns (like/love/enjoy + -ing vs want/hope + to).',
+        'Use Present Continuous for temporary activities happening around this period of your life.',
+      ],
+      ku: [
+        'بەکارهێنانی Present Simple بۆ ڕاستی گشتی و شێوازی کردار (enjoy + -ing بەرامبەر hope + to).',
+        'بەکارهێنانی Present Continuous بۆ چالاکییە کاتییەکانی ئەم قۆناغەی ژیانت.',
+      ],
+      ar: [
+        'استخدام المضارع البسيط للحقائق وأنماط الأفعال (like/love/enjoy + -ing مقابل want/hope + to).',
+        'استخدام المضارع المستمر للأعمال المؤقتة الجارية في هذه المرحلة من حياتك.',
+      ],
+    },
+    teacherTip: {
+      en: 'Teacher’s Book Insight (p. 56): Unlike Kurdish and Arabic, English has TWO present tenses! Present Continuous isn’t ONLY for "right this second" — we use it for temporary projects happening around now (e.g., "I am studying at Salahaddin University" / "I am working part-time").',
+      ku: 'تێبینی کتێبی مامۆستا (ل. ٥٦): بە پێچەوانەی کوردی و عەرەبی، ئینگلیزی دوو کاتی ڕانەبردووی هەیە! Present Continuous تەنها بۆ ئەم چرکەیە نییە، بەڵکو بۆ ئەم قۆناغە کاتییەی ژیانت بەکاردێت (I am studying at Salahaddin University).',
+      ar: 'ملاحظة كتاب المدرس (ص ٥٦): تمتلك الإنجليزية زمنَين للحاضر؛ والمضارع المستمر لا يقتصر على هذه اللحظة فقط بل يشمل الفترات المؤقتة الحالية مثل "I am studying at Salahaddin University".',
+    },
     explanation: {
       en: 'Three essential grammar tools for writing your Personal Statement: (1) Present Simple for general facts ("I am 18. I live in Erbil."), (2) Likes/Wants/Hopes verb patterns ("I like/love/enjoy + V-ing", "I want/hope + to + base verb"), (3) Present Continuous for actions happening around this time in your life ("I am studying Engineering. I am working part-time.").',
       ku: 'سێ ئامرازی ڕێزمانی بۆ نووسینی وتاری کەسی: ١. Present Simple بۆ ڕاستی گشتی. ٢. شێوازی کردار: like/love/enjoy + ing بەڵام want/hope + to + کرداری سادە. ٣. Present Continuous بۆ کارەکانی ئەم ماوەیەی ژیانت (I am studying...).',
@@ -826,6 +1331,25 @@ export const LESSONS = [
     photos: ['./media/images/students_sitting.jpg', './media/images/library_students.jpg'],
     smartboardId: 'writing-statement',
     audioIds: [],
+    objectives: {
+      en: [
+        'Use all 5 TOWER stages (Think → Organize → Write → Edit [S/G/P] → Rewrite) to produce a polished Personal Statement.',
+        'Combine all 4 Theme 1 grammar tenses accurately in one coherent 1-page Personal Statement.',
+      ],
+      ku: [
+        'بەکارهێنانی هەر ٥ قۆناغی TOWER بۆ نووسینی وتارێکی کەسی بێ هەڵە.',
+        'بەیەکەوە بەکارهێنانی هەر چوار کاتە ڕێزمانییەکە لە وتارێکی کەسی یەک لاپەڕەییدا.',
+      ],
+      ar: [
+        'تطبيق مراحل TOWER الخمس (التفكير، التنظيم، الكتابة، التدقيق S/G/P، إعادة الكتابة).',
+        'دمج الأزمنة الأربعة بدقة في بيان شخصي متماسك لا يتجاوز صفحة واحدة.',
+      ],
+    },
+    teacherTip: {
+      en: 'Official Teacher’s Book Warning (p. 57): University admissions officers will NOT accept Personal Statements longer than ONE page! Keep every paragraph focused and always check S (Spelling), G (Grammar), and P (Punctuation) before rewriting.',
+      ku: 'ئاگاداری فەرمی کتێبی مامۆستا (ل. ٥٧): بەرپرسانی وەرگرتن لە زانکۆکان وتاری کەسی لە یەک لاپەڕە درێژتر وەرناگرن! پێش نووسینەوەی کۆتایی هەمیشە S (ڕێنووس)، G (ڕێزمان)، و P (خاڵبەندی) بپشکنە.',
+      ar: 'تنبيه رسمي من كتاب المدرس (ص ٥٧): لا تقبل إدارات القبول الجامعي بياناً شخصياً أطول من صفحة واحدة! دقق دائماً الإملاء (S) والقواعد (G) والترقيم (P) قبل كتابة النسخة النهائية.',
+    },
     explanation: {
       en: 'Follow The TOWER of Writing: T = Think (Who? What? Where?), O = Organize (writing plan & paragraphs), W = Write (First draft = Writing for the writer), E = Edit (Check Spelling [S], Grammar [G], Punctuation [P]), R = Rewrite (Final version = Writing for the reader). Use the interactive Personal Statement Builder below to compose and check your own statement!',
       ku: 'تاوەری نووسین (TOWER) جێبەجێ بکە: Think (بیرکردنەوە) ← Organize (ڕێکخستن) ← Write (ڕەشنووسی یەکەم) ← Edit (پێداچوونەوەی S ڕێنووس، G ڕێزمان، P خاڵبەندی) ← Rewrite (وەشانی کۆتایی). لە خوارەوە وتاری کەسی خۆت بنووسە و پشکنینی بۆ بکە!',
@@ -836,14 +1360,17 @@ export const LESSONS = [
     exercises: [
       {
         type: 'match',
-        title: { en: 'Exercise A: Verb + Noun Collocations (Page 36)', ku: 'ڕاهێنانی A: هاوڕێیەتی کردار و ناو (لاپەڕە ٣٦)', ar: 'التمرين A: المتلازمات اللفظية (فعل + اسم)' },
+        title: { en: 'Exercise A: All 9 Official Education Verb + Noun Collocations (Teacher’s Book p. 56)', ku: 'ڕاهێنانی A: هەر ٩ هاوڕێیەتییە فەرمییەکەی کردار و ناو (ل. ٥٦)', ar: 'التمرين A: جميع المتلازمات اللفظية التسع الرسمية (ص 56)' },
         pairs: [
           { left: '1. apply to', right: 'a university' },
-          { left: '2. attend', right: 'lectures / a primary school' },
+          { left: '2. attend', right: 'a school / university' },
           { left: '3. complete', right: 'an application form' },
-          { left: '4. enrol at', right: 'sixth form college / university' },
-          { left: '5. obtain', right: 'a qualification / a certificate' },
-          { left: '6. take', right: 'an examination' },
+          { left: '4. enrol at', right: 'a college' },
+          { left: '5. have', right: 'a certificate' },
+          { left: '6. lead', right: 'a group / club' },
+          { left: '7. obtain', right: 'qualifications / certificates' },
+          { left: '8. play', right: 'a sport / musical instrument' },
+          { left: '9. study', right: 'a subject' },
         ],
       },
     ],
@@ -862,7 +1389,37 @@ export const LESSONS = [
       './media/images/club_astronomy.jpg', './media/images/club_bookclub.jpg',
     ],
     smartboardId: 'writing-statement',
-    audioIds: [],
+    audioIds: ['1.24', '1.25'],
+    objectives: {
+      en: [
+        'Integrate all four skills (Listening 1.24/1.25, Reading 3 posters, Note-taking, and Giving a 1–2 min talk).',
+        'Compare all 5 official university clubs (IT Club, Debating Society, Drama, Volleyball, Geography).',
+      ],
+      ku: [
+        'بەیەکەوە بەکارهێنانی هەر چوار کارامەییەکە (گوێگرتن لە ١.٢٤ و ١.٢٥، خوێندنەوەی ٣ پۆستەر، تێبینی نووسین، و وتاردان).',
+        'بەراوردکردنی هەر ٥ یانە زانکۆییە فەرمییەکە (IT، دیبەیت، شانۆ، بالە، جوگرافیا).',
+      ],
+      ar: [
+        'دمج المهارات الأربع معاً (الاستماع 1.24/1.25، قراءة الملصقات الثلاثة، تدوين الملاحظات، وإلقاء حديث).',
+        'المقارنة بين الأندية الجامعية الخمسة الرسمية (IT، المناظرة، المسرح، الكرة الطائرة، الجغرافيا).',
+      ],
+    },
+    teacherTip: {
+      en: 'Official Teacher’s Book Key (pp. 58–59): Students CAN join BOTH the IT Club (Wed 12.30–1.30) and the Debating Society (Thu 4.00–5.00) because their times do not clash! Listen to newly restored Tracks 1.24 & 1.25 below and study the Official 5-Club Model Notes Table.',
+      ku: 'وەڵامی فەرمی کتێبی مامۆستا (ل. ٥٨–٥٩): قوتابیان دەتوانن بەشداری هەردوو یانەی IT (چوارشەممە ١٢:٣٠–١:٣٠) و کۆمەڵەی دیبەیت (پێنجشەممە ٤:٠٠–٥:٠٠) بکەن چونکە کاتەکانیان تێکەڵ نابێت! گوێ لە تراکی نوێی ١.٢٤ و ١.٢٥ بگرە.',
+      ar: 'مفتاح كتاب المدرس الرسمي (ص ٥٨–٥٩): يمكن للطالب الانضمام لنادي IT (الأربعاء 12:30–1:30) وجمعية المناظرة (الخميس 4:00–5:00) معاً لعدم تعارض الأوقات! استمع للمسارين 1.24 و 1.25 الجديدين أدناه.',
+    },
+    referenceTable: {
+      title: { en: 'Official 5-Club Model Notes Comparison Table (Teacher’s Book pp. 58–59)', ku: 'خشتەی فەرمی بەراوردکردنی هەر ٥ یانەکە (کتێبی مامۆستا ل. ٥٨–٥٩)', ar: 'جدول المقارنة الرسمي للأندية الخمسة (كتاب المدرس ص 58–59)' },
+      headers: ['Club', 'Who For?', 'Where?', 'Day & Time', 'Main Activities'],
+      rows: [
+        ['IT Club (1.24)', 'Anyone interested in computers', 'IT Room (next to Room 16)', 'Wed 12.30 – 1.30', 'Computer games, Word/Excel help, C++ programming (20 PCs)'],
+        ['Debating Society (1.25)', 'Public speakers & listeners', 'School hall', 'Thu 4.00 – 5.00', 'Lead debates (2 speeches each) or vote as audience'],
+        ['Drama Club', 'People who like acting (all welcome)', 'Drama Studio', 'Tue 3.45 – 6.00', 'Put on a play every semester (e.g., A Doll’s House)'],
+        ['Volleyball Club', 'Good players AND beginners', 'Netball courts', 'Fri 12.30 – 1.30', 'Team practice for good players; learn & have fun for beginners'],
+        ['Geography Club', 'Anyone interested in the world', 'Room 24 (2nd floor)', 'Mon 4.30 – 5.30', 'Assignment help, geography games, projects, nature field trips'],
+      ],
+    },
     explanation: {
       en: 'Integrate all four skills! Explore the 8 campus clubs (Chess, Debating, IT, Fitness, Tennis, Karate, Astronomy, Book Club) and study the authentic posters for Drama Club, Volleyball Club, and Geography Club from Pages 38–39.',
       ku: 'هەر چوار کارامەییەکە پێکەوە بەکاربهێنە! ٨ یانەی زانکۆیی و پۆستەرەکانی یانەی شانۆ، یانەی بالە، و یانەی جوگرافیا لە لاپەڕە ٣٨–٣٩ بخوێنەرەوە.',

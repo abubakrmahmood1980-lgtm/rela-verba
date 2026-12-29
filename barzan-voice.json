@@ -1,7 +1,7 @@
 {
-  "voiceId": "voice_5z0wkahvh193",
-  "displayName": "Barzan Kurdish-English Lecturer (RELA Verba)",
-  "type": "prompted",
-  "model": "gemini-3.8-flash-lite-tts",
-  "style": "calm, warm, clear Kurdish university English teacher speaking slowly and clearly to first-year students"
+  "voiceId": "barzan-local-f5tts-v1",
+  "displayName": "Barzan Real Cloned Voice (100% Free Local F5-TTS)",
+  "type": "cloned-free-offline",
+  "model": "F5TTS_v1_Base",
+  "source": "Barzan Sound/Barzan 3.mp4"
 }

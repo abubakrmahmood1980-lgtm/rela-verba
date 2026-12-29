@@ -1,4 +1,4 @@
-// RELA — All 19 Authentic Textbook MP3 Audio Tracks (1.1 – 1.20)
+// RELA — All 23 Official Theme 1 Audio Tracks (19 Textbook MP3s + 4 Missing Teacher's Book Tracks in Barzan's Voice)
 // Includes exact verified transcripts, Kurdish Sorani & Arabic translations, and First-Attempt Check Questions
 
 export const AUDIO_TRACKS = [
@@ -282,6 +282,43 @@ export const AUDIO_TRACKS = [
     ],
     translationAr: [
       'ترتيب الكلمات الـ ١٢ حسب المقطع المشدد: 1.education, 2.bursar, 3.campus, 4.lecture, 5.library, 6.schedule, 7.accommodation, 8.responsible, 9.semester, 10.union, 11.resources, 12.faculty.',
+    ],
+  },
+  {
+    id: '1.9',
+    file: null,
+    barzanCloned: true,
+    lesson: '1.3',
+    title: { en: '1.9 Mrs Pinner: Assignments, Deadlines, Journals & Tutorials (Teacher’s Book)', ku: '١.٩ خاتوو پینەر: ئەرکەکان، دوا مۆڵەت، گۆڤاری زانستی و توتۆریاڵ (کتێبی مامۆستا)', ar: '1.9 السيدة بينر: التكاليف والمواعيد النهائية والمجلات الأكاديمية (كتاب المدرس)' },
+    checkQuestion: {
+      en: 'According to Mrs Pinner, what is a "deadline"?',
+      ku: 'بەپێی قسەی خاتوو پینەر، "deadline" چییە؟',
+      ar: 'وفقاً للسيدة بينر، ما هو الـ "deadline"؟',
+      options: ['An academic magazine', 'The time to give in an assignment', 'A small discussion with your tutor'],
+      correct: 1,
+    },
+    transcript: [
+      'Hello again. I’m Mrs Pinner, Head of Year 1, and I’m responsible for your schedule.',
+      'You have five lectures every week in the Faculty of Education.',
+      'Every week, you also have an assignment — that means a piece of work to do on your own.',
+      'Each assignment has a deadline, which is the time to give it in.',
+      'To do your assignments well, you must do research — in other words, read articles from journals, which are academic magazines.',
+      'Finally, every week you have a tutorial — that is, a small discussion with your tutor and some other students.',
+    ],
+    translationKu: [
+      'سڵاو دووبارە. من خاتوو پینەرم، سەرۆکی قۆناغی یەکەم و بەرپرسی خشتەکەتانم.',
+      'هەموو هەفتەیەک پێنج وانەتان هەیە لە کۆلێژی پەروەردە.',
+      'هەموو هەفتەیەک ئەرکێکتان (assignment) هەیە — واتە کارێک کە بە تەنها ئەنجامی دەدەیت.',
+      'هەر ئەرکێک دوا مۆڵەتی (deadline) هەیە، کە کاتی ڕادەستکردنییەتی.',
+      'بۆ ئەنجامدانی ئەرکەکانتان دەبێت توێژینەوە (research) بکەن — واتە خوێندنەوەی وتار لە گۆڤارە زانستییەکان (journals).',
+      'لە کۆتاییدا، هەموو هەفتەیەک توتۆریاڵتان (tutorial) هەیە — واتە گفتوگۆیەکی بچووک لەگەڵ مامۆستا و چەند قوتابییەکی تر.',
+    ],
+    translationAr: [
+      'مرحباً مجدداً. أنا السيدة بينر، رئيسة السنة الأولى والمسؤولة عن جدولكم الدراسي.',
+      'لديكم خمس محاضرات أسبوعياً في كلية التربية، إضافة إلى تكليف أسبوعي (assignment) أي عمل تنجزه بمفردك.',
+      'لكل تكليف موعد نهائي (deadline)، وهو الوقت المحدد لتسليمه.',
+      'لإنجاز تكاليفكم، يجب إجراء بحث (research) عبر قراءة مقالات في المجلات الأكاديمية (journals).',
+      'وأخيراً لديكم حلقة نقاشية (tutorial) أسبوعية مع المشرف وبعض الطلبة.',
     ],
   },
   {
@@ -582,6 +619,97 @@ export const AUDIO_TRACKS = [
     ],
     translationAr: [
       'تضم بريطانيا ٤ مراحل مدرسية: الروضة (٣-٤ سنوات بلا امتحانات)، الابتدائية (٥-١١ سنة)، الثانوية (١١-١٦ سنة وامتحانات GCSE)، والمرحلة الإعدادية العليا Sixth Form (١٦-١٨ سنة وامتحانات A levels). ويلتحق ٥٠٪ منهم بالجامعة.',
+    ],
+  },
+  {
+    id: '1.21',
+    file: null,
+    barzanCloned: true,
+    lesson: '1.7',
+    title: { en: '1.21 Model Talk Part 2: Personal School History (Teacher’s Book)', ku: '١.٢١ وتاری نموونەیی بەشی ٢: ئەزموونی قوتابخانەی کەسی (کتێبی مامۆستا)', ar: '1.21 المحادثة النموذجية الجزء ٢: التجربة المدرسية الشخصية (كتاب المدرس)' },
+    checkQuestion: {
+      en: 'Did the speaker take the 11+ exam in Britain?',
+      ku: 'ئایا قسەکەر تاقیکردنەوەی 11+ ی لە بەریتانیا ئەنجام دا؟',
+      ar: 'هل أدى المتحدث امتحان 11+ في بريطانيا؟',
+      options: ['Yes, at age 11', 'No, he didn’t take the 11+ exam', 'He took it twice'],
+      correct: 1,
+    },
+    transcript: [
+      'I didn’t go to nursery school. I started primary school at five.',
+      'I was good at primary school and I liked the teachers.',
+      'I didn’t take the 11+ exam. I went to secondary school.',
+      'I wasn’t very good there and I didn’t like the teachers. Well, there was one good teacher.',
+      'I took GCSEs and then A levels. Then I decided to go to university.',
+    ],
+    translationKu: [
+      'من نەچوومە نێرسەری. لە تەمەنی پێنج ساڵی دەستم بە قوتابخانەی بنەڕەتی کرد.',
+      'لە بنەڕەتی باش بووم و مامۆستاکانم خۆشدەویست. تاقیکردنەوەی 11+ م نەکرد و چوومە ناوەندی.',
+      'لەوێ زۆر باش نەبووم و حەزم لە مامۆستاکان نەبوو، تەنها یەک مامۆستای باش هەبوو.',
+      'تاقیکردنەوەی GCSE و پاشان A levels م کرد. دواتر بڕیارم دا بچمە زانکۆ.',
+    ],
+    translationAr: [
+      'لم ألتحق بالروضة، وبدأت المدرسة الابتدائية في سن الخامسة وكنت متفوقاً وأحببت المعلمين.',
+      'لم أؤدِ امتحان 11+ وانتقلت إلى المدرسة الثانوية؛ لم أكن جيداً جداً هناك ولم أحب المعلمين باستثناء معلم واحد جيد.',
+      'أديت امتحانات GCSE ثم A levels، وبعد ذلك قررت الالتحاق بالجامعة.',
+    ],
+  },
+  {
+    id: '1.24',
+    file: null,
+    barzanCloned: true,
+    lesson: 'PF',
+    title: { en: '1.24 Portfolio Group 1: The IT Club (Teacher’s Book)', ku: '١.٢٤ پۆرتفۆلیۆ گرووپی ١: یانەی کۆمپیوتەر (IT Club)', ar: '1.24 ملف الإنجاز المجموعة ١: نادي تكنولوجيا المعلومات (IT Club)' },
+    checkQuestion: {
+      en: 'Do students need to bring their own laptops to the IT Club?',
+      ku: 'ئایا قوتابیان پێویستە لاپتۆپی خۆیان بهێنن بۆ یانەی IT؟',
+      ar: 'هل يحتاج الطلاب لإحضار حواسيبهم المحمولة لنادي تكنولوجيا المعلومات؟',
+      options: ['Yes, always', 'No, there are 20 computers in the IT room', 'Only on Fridays'],
+      correct: 1,
+    },
+    transcript: [
+      'IT means Information Technology, so the IT Club is for anyone interested in computers.',
+      'Do you like playing games on your computer? Do you use Word or Excel? Do you send emails? Would you like to learn how computers work? Then this club is for you.',
+      'We meet at 12.30 p.m. on Wednesdays, in the IT Room, which is next to Room 16 on the ground floor.',
+      'The meetings last for one hour, so we finish at 1.30 p.m. You don’t need to bring your laptop — there are 20 computers in the IT room.',
+      'In the meetings, you can learn the latest computer games, get help with applications like Word and Excel, or even learn to program in C++.',
+    ],
+    translationKu: [
+      'IT واتە تەکنەلۆژیای زانیاری، بۆ هەموو کەسێکە کە حەزی لە کۆمپیوتەرە.',
+      'ڕۆژانی چوارشەممە کاتژمێر ١٢:٣٠ تا ١:٣٠ لە ژووری IT (تەنیشت ژووری ١٦ لە نهۆمی زەمینی) کۆدەبنەوە.',
+      'پێویست بە لاپتۆپ ناکات چونکە ٢٠ کۆمپیوتەر هەیە. دەتوانیت فێری یاری کۆمپیوتەر، Word، Excel، و تەنانەت پرۆگرامسازی C++ بیت.',
+    ],
+    translationAr: [
+      'نادي تكنولوجيا المعلومات (IT) مخصص لكل مهتم بالحواسيب. نجتمع كل أربعاء من 12:30 إلى 1:30 ظهراً في قاعة IT بجانب القاعة 16 بالطابق الأرضي.',
+      'لا تحتاج لإحضار حاسوبك؛ فالقاعة تضم 20 حاسوباً. يمكنك تعلم ألعاب الحاسوب والحصول على مساعدة في Word و Excel وحتى تعلم البرمجة بلغة C++.',
+    ],
+  },
+  {
+    id: '1.25',
+    file: null,
+    barzanCloned: true,
+    lesson: 'PF',
+    title: { en: '1.25 Portfolio Group 2: The Debating Society (Teacher’s Book)', ku: '١.٢٥ پۆرتفۆلیۆ گرووپی ٢: کۆمەڵەی دیبەیت (Debating Society)', ar: '1.25 ملف الإنجاز المجموعة ٢: جمعية المناظرة (Debating Society)' },
+    checkQuestion: {
+      en: 'When and where does the Debating Society meet?',
+      ku: 'کۆمەڵەی دیبەیت کەی و لە کوێ کۆدەبنەوە؟',
+      ar: 'متى وأين تجتمع جمعية المناظرة؟',
+      options: ['Wednesdays 12.30–1.30 in the IT Room', 'Thursdays 4.00–5.00 in the school hall', 'Mondays 4.30–5.30 in Room 24'],
+      correct: 1,
+    },
+    transcript: [
+      'We are looking for new members for the Debating Society. A debate is like a conversation between two people where one person likes something and the other person dislikes it.',
+      'There are two speeches from each person, and then the audience chooses the best speaker.',
+      'The society is for two kinds of people: first, people who like to speak in public; second, people who like to listen to ideas and opinions.',
+      'We meet straight after school in the school hall on Thursdays for an hour, from 4.00 p.m. to 5.00 p.m.',
+      'Each week there is a debate — you can lead a debate or just sit in the audience and choose the best speaker at the end.',
+    ],
+    translationKu: [
+      'دیبەیت وەک گفتوگۆی نێوان دوو کەسە کە یەکێکیان پاڵپشتی شتێک دەکات و ئەوی تر دژیەتی؛ هەر کەسە دوو وتار دەدات و گوێگران باشترین قسەکەر هەڵدەبژێرن.',
+      'بۆ ئەو کەسانەیە کە حەزیان لە قسەکردنە لەبەردەم خەڵک یان گوێگرتن لە بیرۆکەکان. پێنجشەممە کاتژمێر ٤:٠٠ تا ٥:٠٠ لە هۆڵی قوتابخانە کۆدەبنەوە.',
+    ],
+    translationAr: [
+      'المناظرة حوار منظم بين شخصين يؤيد أحدهما فكرة ويعارضها الآخر، ثم يختار الجمهور أفضل متحدث.',
+      'الجمعية مفتوحة لمن يحب التحدث أمام الجمهور أو الاستماع للأفكار والآراء. نجتمع كل خميس من 4:00 إلى 5:00 مساءً في قاعة المدرسة، ويمكن للطلاب الانضمام لنادي IT وجمعية المناظرة معاً.',
     ],
   },
 ];

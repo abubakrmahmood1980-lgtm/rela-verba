@@ -1,5 +1,5 @@
-// RELA / Verba — Motion-Graphics Smartboard Lectures (Narrated in English with Barzan Voice Profile)
-// + Official Book DVD Video Subtitle Tracks (Off / Kurdish Sorani / Arabic) + Barzan Voice Samples
+// RELA — Motion-Graphics Smartboard Lectures (Narrated in English with Barzan Cloned Voice)
+// + Official Book DVD Video Subtitle Tracks (Off / Kurdish Sorani / Arabic)
 
 export const OFFICIAL_DVD_VIDEOS = [
   {
@@ -58,9 +58,9 @@ export const SMARTBOARD_LESSONS = {
           { label: 'Key Word', main: 'Fresher (n)', sub: 'A first-year university student' },
           { label: 'Key Skill', main: 'Listening to Lectures', sub: 'Hear academic roles & campus locations' },
         ],
-        narrationEn: 'Dear students of Salahaddin University, welcome to RELA Verba! Today we begin Theme One, Education. In your first year, you are called a fresher. Let us explore the key people and places on a university campus.',
-        subKu: 'قوتابیانی خۆشەویستی زانکۆی سەلاحەدین، بەخێربێن بۆ ئەپڵیکەیشنی RELA/Verba! ئەمڕۆ دەست بە یەکەی یەکەم (Education) دەکەین. لە قۆناغی یەکەمدا پێت دەوترێت (fresher). با پێکەوە کەسایەتی و شوێنەکانی کەمپی زانکۆ بناسین.',
-        subAr: 'طلبتنا الأعزاء في جامعة صلاح الدين، مرحباً بكم في تطبيق RELA/Verba! نبدأ اليوم بالوحدة الأولى (التعليم). في سنتك الأولى تُسمى طالباً مستجداً (fresher). لنستكشف معاً أهم الشخصيات والأماكن في الحرم الجامعي.',
+        narrationEn: 'Dear students of Salahaddin University, welcome to RELA! Today we begin Theme One, Education. In your first year, you are called a fresher. Let us explore the key people and places on a university campus.',
+        subKu: 'قوتابیانی خۆشەویستی زانکۆی سەلاحەدین، بەخێربێن بۆ ئەپڵیکەیشنی RELA! ئەمڕۆ دەست بە یەکەی یەکەم (Education) دەکەین. لە قۆناغی یەکەمدا پێت دەوترێت (fresher). با پێکەوە کەسایەتی و شوێنەکانی کەمپی زانکۆ بناسین.',
+        subAr: 'طلبتنا الأعزاء في جامعة صلاح الدين، مرحباً بكم في تطبيق RELA! نبدأ اليوم بالوحدة الأولى (التعليم). في سنتك الأولى تُسمى طالباً مستجداً (fresher). لنستكشف معاً أهم الشخصيات والأماكن في الحرم الجامعي.',
       },
       {
         badge: 'STEP 2 • UNIVERSITY ROLES',

@@ -19,7 +19,7 @@ export function renderAudioLab(root, state, actions) {
       <!-- Track Selector Sidebar -->
       <div class="card" style="padding:14px;max-height:78vh;overflow-y:auto;">
         <h3 style="margin:0 0 10px;font-size:0.98rem;font-weight:800;">
-          ${icon('headphones', 16)} ${lang === 'ku' ? 'هەموو تۆمارە دەنگییەکانی کتێب (١٩ تراک)' : lang === 'ar' ? 'جميع المسارات الصوتية (١٩ مساراً)' : 'All Textbook Tracks (19 MP3s)'}
+          ${icon('headphones', 16)} ${lang === 'ku' ? `هەموو تۆمارە دەنگییەکان (${AUDIO_TRACKS.length} تراک — کتێب + کتێبی مامۆستا)` : lang === 'ar' ? `جميع المسارات الصوتية (${AUDIO_TRACKS.length} مساراً)` : `All Official Audio Tracks (${AUDIO_TRACKS.length} Tracks)`}
         </h3>
         <div style="display:flex;flex-direction:column;gap:6px;">
           ${AUDIO_TRACKS.map(tr => {
@@ -47,21 +47,30 @@ export function renderAudioLab(root, state, actions) {
             </button>
           </div>
 
-          <audio id="labAudioEl" controls src="${track.file}" style="width:100%;margin-bottom:14px;"></audio>
-
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;" id="rewindBtn">-5s</button>
-              <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;" id="restartAudioBtn">${icon('repeat', 14)} ${t('replay', lang)}</button>
-              <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;" id="loopAudioBtn">Loop: OFF</button>
+          ${track.file ? `
+            <audio id="labAudioEl" controls src="${track.file}" style="width:100%;margin-bottom:14px;"></audio>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;" id="rewindBtn">-5s</button>
+                <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;" id="restartAudioBtn">${icon('repeat', 14)} ${t('replay', lang)}</button>
+                <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;" id="loopAudioBtn">Loop: OFF</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <span style="font-size:0.78rem;opacity:0.8;">${lang === 'ku' ? 'خێرایی:' : lang === 'ar' ? 'السرعة:' : 'Speed:'}</span>
+                ${[0.5, 0.75, 1, 1.25, 1.5].map(sp => `
+                  <button class="speed-pill ${sp === 1 ? 'active' : ''}" data-audio-speed="${sp}">${sp}x</button>
+                `).join('')}
+              </div>
             </div>
-            <div style="display:flex;align-items:center;gap:5px;">
-              <span style="font-size:0.78rem;opacity:0.8;">${lang === 'ku' ? 'خێرایی:' : lang === 'ar' ? 'السرعة:' : 'Speed:'}</span>
-              ${[0.5, 0.75, 1, 1.25, 1.5].map(sp => `
-                <button class="speed-pill ${sp === 1 ? 'active' : ''}" data-audio-speed="${sp}">${sp}x</button>
-              `).join('')}
+          ` : `
+            <div style="padding:14px 16px;border-radius:12px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <div style="font-size:0.86rem;line-height:1.5;">
+                <strong>🎙️ ${lang === 'ku' ? 'تراکی کتێبی مامۆستا — تۆمارکراو بە دەنگی بارزان' : lang === 'ar' ? 'مسار كتاب المدرس — مسجّل بصوت بارزان' : 'Teacher’s Book Restored Track — Barzan Official Voice'}</strong>
+                <div style="opacity:0.84;font-size:0.79rem;">${lang === 'ku' ? 'کلیک لەسەر دوگمەی خوێندنەوە بکە بۆ گوێگرتنی تەواو، پاشان پرسیارەکە وەڵام بدەرەوە!' : lang === 'ar' ? 'انقر للاستماع الكامل بصوت بارزان ثم أجب عن السؤال!' : 'Click Play Barzan Voice to listen, then answer the check question to unlock the transcript!'}</div>
+              </div>
+              <button class="btn btn-crimson btn-sm" id="playBarzanTrackPrimary">${icon('play', 14)} ${lang === 'ku' ? 'لێدان بە دەنگی بارزان' : lang === 'ar' ? 'تشغيل بصوت بارزان' : 'Play Barzan Track'}</button>
             </div>
-          </div>
+          `}
         </div>
 
         <!-- First-Attempt Quick Comprehension Check -->
@@ -125,9 +134,42 @@ export function renderAudioLab(root, state, actions) {
   }
 
   const audioEl = root.querySelector('#labAudioEl');
-  audioEl.addEventListener('ended', () => {
-    if (!unlocked) actions.unlockTranscript(track.id);
-  });
+  if (audioEl) {
+    audioEl.addEventListener('ended', () => {
+      if (!unlocked) actions.unlockTranscript(track.id);
+    });
+    root.querySelector('#rewindBtn').addEventListener('click', () => {
+      audioEl.currentTime = Math.max(0, audioEl.currentTime - 5);
+    });
+    root.querySelector('#restartAudioBtn').addEventListener('click', () => {
+      audioEl.currentTime = 0;
+      audioEl.play();
+    });
+    const loopBtn = root.querySelector('#loopAudioBtn');
+    loopBtn.addEventListener('click', () => {
+      isLooping = !isLooping;
+      audioEl.loop = isLooping;
+      loopBtn.textContent = isLooping ? 'Loop: ON' : 'Loop: OFF';
+      loopBtn.style.background = isLooping ? 'var(--uk-red)' : 'rgba(255,255,255,0.14)';
+    });
+    root.querySelectorAll('[data-audio-speed]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playbackRate = parseFloat(btn.dataset.audioSpeed);
+        audioEl.playbackRate = playbackRate;
+        root.querySelectorAll('[data-audio-speed]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  }
+
+  const playBarzanPrimary = root.querySelector('#playBarzanTrackPrimary');
+  if (playBarzanPrimary) {
+    playBarzanPrimary.addEventListener('click', () => {
+      barzanSpeech.speak(track.transcript.join(' '), {
+        onEnd: () => { if (!unlocked) actions.unlockTranscript(track.id); },
+      });
+    });
+  }
 
   root.querySelectorAll('[data-track-id]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -136,34 +178,8 @@ export function renderAudioLab(root, state, actions) {
     });
   });
 
-  root.querySelector('#rewindBtn').addEventListener('click', () => {
-    audioEl.currentTime = Math.max(0, audioEl.currentTime - 5);
-  });
-
-  root.querySelector('#restartAudioBtn').addEventListener('click', () => {
-    audioEl.currentTime = 0;
-    audioEl.play();
-  });
-
-  const loopBtn = root.querySelector('#loopAudioBtn');
-  loopBtn.addEventListener('click', () => {
-    isLooping = !isLooping;
-    audioEl.loop = isLooping;
-    loopBtn.textContent = isLooping ? 'Loop: ON' : 'Loop: OFF';
-    loopBtn.style.background = isLooping ? 'var(--uk-red)' : 'rgba(255,255,255,0.14)';
-  });
-
-  root.querySelectorAll('[data-audio-speed]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      playbackRate = parseFloat(btn.dataset.audioSpeed);
-      audioEl.playbackRate = playbackRate;
-      root.querySelectorAll('[data-audio-speed]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    });
-  });
-
   root.querySelector('#barzanReadTrackBtn').addEventListener('click', () => {
-    audioEl.pause();
+    if (audioEl) audioEl.pause();
     barzanSpeech.speak(track.transcript.join(' '));
   });
 

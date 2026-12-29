@@ -1,5 +1,5 @@
 // RELA — Offline-First Service Worker (iOS Safari + Android Chrome PWA)
-const CACHE_NAME = 'rela-v2';
+const CACHE_NAME = 'rela-v3';
 
 const CORE_ASSETS = [
   './',

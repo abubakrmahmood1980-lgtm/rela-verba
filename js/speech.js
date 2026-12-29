@@ -1,4 +1,4 @@
-// RELA — Barzan Studio Voice Engine (Gemini 3.8 Flash TTS + Disk Cache)
+// RELA — Barzan Real Cloned Voice Engine (100% Offline Manifest MP3s + Local Fallback)
 // + Student Voice Recorder (MediaRecorder + Web Speech Recognition + Clarity/Completeness Feedback)
 
 class BarzanSpeechEngine {
@@ -9,29 +9,28 @@ class BarzanSpeechEngine {
     this.activeAbort = null;
     this.urlCache = new Map();
     this.manifestReady = false;
+    this.manifestPromise = null;
     this.voiceMeta = {
-      voiceId: 'voice_5z0wkahvh193',
-      displayName: 'Barzan Academic Voice (RELA)',
-      model: 'gemini-3.8-flash-tts',
-      liveSynthesis: true,
+      voiceId: 'barzan-local-f5tts-v1',
+      displayName: 'Barzan Real Cloned Voice (RELA Offline)',
+      model: 'F5TTS_v1_Base',
+      liveSynthesis: false,
     };
 
     if (typeof window !== 'undefined') {
-      fetch('./media-barzan/manifest.json')
+      this.manifestPromise = fetch('./media-barzan/manifest.json')
         .then(r => (r.ok ? r.json() : {}))
         .then(map => {
           Object.entries(map || {}).forEach(([txt, url]) => this.urlCache.set(txt.trim(), url));
           this.manifestReady = true;
         })
-        .catch(() => {});
+        .catch(() => { this.manifestReady = true; });
       const isLocalServer = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
       if (isLocalServer) {
         fetch('/api/barzan-voice')
           .then(r => r.json())
           .then(meta => { if (meta && meta.voiceId) this.voiceMeta = meta; })
           .catch(() => {});
-      } else {
-        this.voiceMeta.liveSynthesis = false;
       }
     }
   }
@@ -64,6 +63,9 @@ class BarzanSpeechEngine {
     const cacheKey = cleanText;
 
     try {
+      if (!this.manifestReady && this.manifestPromise) {
+        await this.manifestPromise;
+      }
       let audioUrl = this.urlCache.get(cacheKey);
       const isLocalServer = typeof location !== 'undefined' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost');
       if (!audioUrl && isLocalServer) {

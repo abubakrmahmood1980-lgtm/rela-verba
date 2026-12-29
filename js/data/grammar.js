@@ -1,7 +1,42 @@
-// RELA — Standalone Simple Grammar Hub (Theme 1: All 6 Core Grammar Pillars)
+// RELA — Standalone Simple Grammar Hub (Teacher's Book Syntactic Grammar + All 6 Theme 1 Pillars)
 // Simple trilingual rules, comparison tables, common mistakes, and 3-level graded exercises
 
 export const GRAMMAR_MODULES = [
+  {
+    id: 'g-syntax-core',
+    lessonRef: 'TB pp. 11–13',
+    title: {
+      en: '0. Syntactic Grammar Foundation: Sentence Roles & Patterns (Teacher’s Book)',
+      ku: '٠. بنەمای ڕستەسازی ئەکادیمی: ئەرکی وشەکان و شێوازەکانی ڕستە (کتێبی مامۆستا)',
+      ar: '٠. أساس النحو الأكاديمي: أدوار الجملة وأنماطها الستة (كتاب المدرس)',
+    },
+    simpleRule: {
+      en: 'Official Salahaddin University Teacher’s Book Insight: 80–90% of academic English uses the Present Simple! Every English sentence is built from 5 syntactic roles: Subject (S), Verb (V), Object (O — receives the action), Complement (C — comes after "be" and refers to the SAME person/thing as the Subject), and Adverbial (A — time/place/manner). Master the 6 core patterns: SV, SVC, SVA, SVO, SVOO, and SVOC.',
+      ku: 'نهێنی کتێبی مامۆستای زانکۆی سەلاحەدین: ٨٠ تا ٩٠٪ی ئینگلیزی ئەکادیمی لە کاتی Present Simple دایە! هەر ڕستەیەکی ئینگلیزی لە ٥ پێکهاتە دروست دەبێت: بکەر (S)، کردار (V)، بەرکار (O)، تەواوکەر (C — دوای کرداری be دێت و هەمان شتی بکەرە!)، و ئاوەڵکار (A — کات/شوێن). جیاوازی Object و Complement زۆر گرنگە!',
+      ar: 'معلومة أساسية من كتاب المدرس بجامعة صلاح الدين: ٨٠–٩٠٪ من الإنجليزية الأكاديمية تستخدم المضارع البسيط! وتتكون الجملة من ٥ أدوار: الفاعل (S)، الفعل (V)، المفعول به (O)، المكمّل (C — يأتي بعد be ويشير لنفس الفاعل)، والظرف (A). أتقن الأنماط الستة الأساسية: SV, SVC, SVA, SVO, SVOO, SVOC.',
+    },
+    headers: ['Pattern', 'Formula', 'University Example', 'Why Object (O) ≠ Complement (C)'],
+    rows: [
+      ['SV', 'Subject + Verb', 'The semester begins.', 'Intransitive verb — needs no object.'],
+      ['SVC', 'Subject + be + Complement', 'Mr Beech is the Dean.', '"the Dean" = Mr Beech (SAME person → Complement!).'],
+      ['SVA', 'Subject + Verb + Adverbial', 'Students study in the library.', '"in the library" tells WHERE (Adverbial of place).'],
+      ['SVO', 'Subject + Verb + Object', 'Students take national exams.', '"national exams" ≠ Students (receives action → Object!).'],
+      ['SVOO', 'Subject + Verb + O1 + O2', 'Teachers give students feedback.', 'Two objects: indirect (students) + direct (feedback).'],
+      ['SVOC', 'Subject + Verb + Obj + Comp', 'They call first-year students freshers.', '"freshers" describes the object "first-year students".'],
+    ],
+    commonMistake: {
+      en: 'Teacher’s Book Key Rule: In "She is a lecturer", "a lecturer" is a COMPLEMENT (C), NOT an object, because "she" and "a lecturer" are the same person! In "She teaches lecturers", "lecturers" is an OBJECT (O).',
+      ku: 'یاسای کتێبی مامۆستا: لە ڕستەی "She is a lecturer"، وشەی "a lecturer" تەواوکەرە (Complement) نەک بەرکار (Object)، چونکە هەردووکیان هەمان کەسن! بەڵام لە "She teaches students"، وشەی students بەرکارە (Object).',
+      ar: 'قاعدة كتاب المدرس: في "She is a lecturer"، كلمة "a lecturer" مكمّل (Complement) وليست مفعولاً به لأنها تشير للفاعل نفسه؛ أما في "She teaches students" فـ students مفعول به (Object).',
+    },
+    exercises: [
+      { level: 1, q: 'Roughly what percentage of academic English text uses the Present Simple tense (Teacher’s Book)?', options: ['10–20%', '40–50%', '80–90%', '100%'], answer: 2 },
+      { level: 1, q: 'In "The library is near the main entrance", what syntactic role is "near the main entrance"?', options: ['Object (O)', 'Adverbial (A — place)', 'Verb (V)', 'Subject (S)'], answer: 1 },
+      { level: 2, q: 'In "Pat Pinner is Head of Year 1", what role is "Head of Year 1"?', options: ['Complement (C) — same person as Subject', 'Object (O)', 'Adverbial (A)', 'Main Verb (V)'], answer: 0 },
+      { level: 2, q: 'Which sentence follows the SVO (Subject + Verb + Object) pattern?', options: ['A dean is responsible.', 'The academic year starts in October.', 'Students write essays.', 'She is a fresher.'], answer: 2 },
+      { level: 3, q: 'Identify the sentence pattern of: "Lecturers give freshers clear advice."', options: ['SVC', 'SVA', 'SVOO', 'SV'], answer: 2 },
+    ],
+  },
   {
     id: 'g-defining',
     lessonRef: '1.4',

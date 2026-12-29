@@ -80,7 +80,44 @@ export function renderCoursebook(root, state, actions) {
             </strong>
             <p style="margin:0;font-size:0.93rem;line-height:1.75;">${pick(lesson.explanation, lang)}</p>
           </div>
+
+          <!-- Official Teacher's Book Learning Objectives & Study Tip -->
+          ${lesson.objectives ? `
+            <div style="margin-top:12px;padding:14px 16px;background:var(--info-soft);border-radius:12px;border-inline-start:4px solid var(--uk-navy);">
+              <strong style="display:block;font-size:0.84rem;color:var(--uk-navy);margin-bottom:6px;">
+                🎯 ${lang === 'ku' ? 'ئامانجە فەرمییەکانی وانەکە (کتێبی مامۆستا):' : lang === 'ar' ? 'الأهداف التعليمية الرسمية (كتاب المدرس):' : 'Official Learning Objectives (Salahaddin University Teacher’s Book):'}
+              </strong>
+              <ul style="margin:0;padding-inline-start:20px;font-size:0.88rem;line-height:1.65;">
+                ${pick(lesson.objectives, lang).map(obj => `<li>${obj}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          ${lesson.teacherTip ? `
+            <div style="margin-top:10px;padding:13px 16px;background:var(--uk-gold-soft);border-radius:12px;border-inline-start:4px solid var(--uk-gold);font-size:0.87rem;line-height:1.65;">
+              🎓 <strong>${lang === 'ku' ? 'ئامۆژگاری کتێبی مامۆستا:' : lang === 'ar' ? 'ملاحظة كتاب المدرس:' : 'Teacher’s Book Pro Tip:'}</strong> ${pick(lesson.teacherTip, lang)}
+            </div>
+          ` : ''}
         </div>
+
+        <!-- Official Teacher's Book Reference Table (Irregular Verbs / Good vs Bad Teachers / Internet Safety / Pablo 16 / 5-Club Model Notes) -->
+        ${lesson.referenceTable ? `
+          <div class="card">
+            <h3 style="margin:0 0 12px;font-size:1.03rem;font-weight:800;color:var(--uk-navy);">
+              📋 ${pick(lesson.referenceTable.title, lang)}
+            </h3>
+            <div style="overflow-x:auto;">
+              <table class="grammar-table ltr-text">
+                <thead>
+                  <tr>${lesson.referenceTable.headers.map(h => `<th>${h}</th>`).join('')}</tr>
+                </thead>
+                <tbody>
+                  ${lesson.referenceTable.rows.map(row => `<tr>${row.map((cell, ci) => `<td>${ci === 0 ? `<strong>${cell}</strong>` : cell}</td>`).join('')}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
 
         <!-- Embedded Motion-Graphics Smartboard Video Explanation -->
         <div id="lessonSmartboardContainer"></div>
@@ -136,6 +173,7 @@ export function renderCoursebook(root, state, actions) {
                 { name: 'JCR & SCR', info: 'Next to Admin Block. Junior & Senior Common Rooms for staff/lecturers.' },
                 { name: 'Halls A, B, C', info: 'North of campus. Halls of residence (student accommodation, Mr Bill Heel).' },
                 { name: 'Students’ Union (SU)', info: 'Special hub for students: food court, clubs, laundrette, crèche!' },
+                { name: 'ISS (Intl. Student Support)', info: 'Head: Tim Mills. Visa problems, cultural orientation & extra English help!' },
               ].map((b, idx) => `
                 <button class="choice-btn" data-campus-info="${idx}" style="flex-direction:column;align-items:flex-start;gap:4px;">
                   <strong style="color:var(--uk-navy);">${b.name}</strong>
@@ -160,7 +198,10 @@ export function renderCoursebook(root, state, actions) {
                     <strong>${pick(tr.title, lang)}</strong>
                     <button class="btn btn-sm btn-outline" data-open-audiolab="${tr.id}">${icon('unlock', 13)} Open in Audio Lab</button>
                   </div>
-                  <audio controls src="${tr.file}" style="width:100%;"></audio>
+                  ${tr.file
+                    ? `<audio controls src="${tr.file}" style="width:100%;"></audio>`
+                    : `<button class="btn btn-sm btn-crimson" data-speak-text="${tr.transcript.join(' ').replace(/"/g, '&quot;')}">${icon('volume', 14)} ${lang === 'ku' ? 'لێدان بە دەنگی بارزان (تۆماری کتێبی مامۆستا)' : lang === 'ar' ? 'تشغيل بصوت بارزان (تسجيل كتاب المدرس)' : 'Play Barzan Official Recording'}</button>`
+                  }
                 </div>
               `).join('')}
             </div>
@@ -354,6 +395,7 @@ export function renderCoursebook(root, state, actions) {
     'JCR & SCR: Junior Common Room and Senior Common Room for staff and lecturers.',
     'Halls of Residence (A, B, C): North of campus. Student accommodation managed by Mr Bill Heel.',
     'Students’ Union (SU): Special hub for students with food court, clubs, laundrette, and crèche.',
+    'ISS (International Student Support): Managed by Mr Tim Mills. Helps international students with visa issues and extra English support.',
   ];
   root.querySelectorAll('[data-campus-info]').forEach(btn => {
     btn.addEventListener('click', () => {
