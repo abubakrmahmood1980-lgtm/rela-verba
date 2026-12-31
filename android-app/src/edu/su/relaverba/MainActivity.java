@@ -161,6 +161,7 @@ public class MainActivity extends Activity {
         if (p.endsWith(".mp3")) return "audio/mpeg";
         if (p.endsWith(".wav")) return "audio/wav";
         if (p.endsWith(".mp4")) return "video/mp4";
+        if (p.endsWith(".vtt")) return "text/vtt";
         return "application/octet-stream";
     }
 

@@ -18,11 +18,11 @@
   <meta name="apple-mobile-web-app-title" content="RELA" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
 
-  <link rel="stylesheet" href="./css/styles.css?v=2.0.0" />
+  <link rel="stylesheet" href="./css/styles.css?v=2.0.1" />
 </head>
 <body data-theme="light" data-font="md">
   <div id="app"></div>
-  <script type="module" src="./js/app.js?v=2.0.0"></script>
+  <script type="module" src="./js/app.js?v=2.0.1"></script>
   <script>
     if ('serviceWorker' in navigator) {
       const isLocalDesktop = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
@@ -41,7 +41,7 @@
               location.reload();
             }
           });
-          navigator.serviceWorker.register('./sw.js?v=2.0.0').then(reg => {
+          navigator.serviceWorker.register('./sw.js?v=2.0.1').then(reg => {
             reg.update().catch(() => {});
           }).catch(() => {});
         }

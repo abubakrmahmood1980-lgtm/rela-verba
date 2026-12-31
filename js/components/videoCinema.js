@@ -1,5 +1,6 @@
-// RELA — Motion-Graphics Smartboard Studio + Official Textbook DVD Videos
-// Strictly exclusive subtitles (Off | Kurdish Sorani | Arabic) + Synchronized Motion Timeline + Interactive Video Quizzes!
+// RELA — Motion-Graphics Smartboard Studio + Official Textbook DVD1 & DVD2 Videos
+// Native HTML5 WebVTT Subtitles (works inline + Fullscreen on iOS, Android, Windows)
+// Strictly mutually exclusive: Off | Kurdish Sorani | Arabic — instant live switching without restarting playback!
 
 import { icon } from './logo.js';
 import { t, pick } from '../i18n.js';
@@ -8,11 +9,16 @@ import { mountSmartboardPlayer } from './smartboardPlayer.js';
 import { barzanSpeech } from '../speech.js';
 import { ambientMusic } from '../ambientMusic.js';
 
+function formatTimeSec(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
 export function renderSmartboardStudio(root, state, actions) {
   const lang = state.lang;
   const activeSbId = state.activeSmartboardId || 'listening-intro';
   const activeDvdId = state.activeDvdId || 'dvd-1';
-  const subMode = state.subtitleMode || 'ku'; // strictly 'off' | 'ku' | 'ar'
+  let subMode = state.subtitleMode || 'ku'; // strictly 'off' | 'ku' | 'ar'
   const activeDvd = OFFICIAL_DVD_VIDEOS.find(v => v.id === activeDvdId) || OFFICIAL_DVD_VIDEOS[0];
 
   const dvdSelections = {};
@@ -45,24 +51,26 @@ export function renderSmartboardStudio(root, state, actions) {
       <!-- Active Smartboard Player -->
       <div id="studioSmartboardMount"></div>
 
-      <!-- Official Book DVD Videos + Full Timed Subtitles + Interactive Video Tests -->
-      <div class="card">
+      <!-- Official Textbook DVD 1 & DVD 2 Videos + Native WebVTT Kurdish/Arabic Subtitles + Interactive Tests -->
+      <div class="card" id="officialDvdSection">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
           <div>
-            <span class="pill pill-green">${icon('video', 13)} ${lang === 'ku' ? 'ڤیدیۆ ڕەسەنەکانی کتێب + سەبتایتڵ + تاقیکردنەوە' : lang === 'ar' ? 'فيديوهات الكتاب + ترجمة + اختبار فهم' : 'Official Textbook Videos + Subtitles + Quiz'}</span>
+            <span class="pill pill-green">${icon('video', 13)} ${lang === 'ku' ? 'ڤیدیۆ ڕەسەنەکانی کتێب (DVD1 & DVD2) + سەبتایتڵی کوردی و عەرەبی' : lang === 'ar' ? 'فيديوهات الكتاب الرسمية (DVD1 و DVD2) + ترجمة كردية وعربية' : 'Official Textbook Videos (DVD1 & DVD2) + Kurdish & Arabic Subtitles'}</span>
             <h3 style="margin:6px 0 0;font-size:1.22rem;font-weight:800;">${pick(activeDvd.title, lang)}</h3>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             ${OFFICIAL_DVD_VIDEOS.map(v => `
-              <button class="btn btn-sm ${v.id === activeDvd.id ? 'btn-primary' : 'btn-outline'}" data-dvd-id="${v.id}">${v.id.toUpperCase()}</button>
+              <button class="btn btn-sm ${v.id === activeDvd.id ? 'btn-primary' : 'btn-outline'}" data-dvd-id="${v.id}">
+                🎬 ${v.label || v.id.toUpperCase()}
+              </button>
             `).join('')}
           </div>
         </div>
 
-        <!-- Exclusive Subtitle Selector for DVD Video -->
+        <!-- Strictly Mutually Exclusive Subtitle Selector (Off | Kurdish Sorani | Arabic) -->
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding:12px 15px;background:var(--bg);border-radius:14px;border:1.5px solid var(--border);">
-          <strong style="font-size:0.9rem;">
-            ${lang === 'ku' ? 'بژاردەی سەبتایتڵی ڤیدیۆکە (بێ سەبتایتڵ / تەنها کوردی سۆرانی / تەنها عەرەبی):' : lang === 'ar' ? 'خيار ترجمة الفيديو (بدون ترجمة / كردي فقط / عربي فقط):' : 'Video Subtitle Mode (Strictly One Language or Off):'}
+          <strong style="font-size:0.92rem;">
+            ${lang === 'ku' ? 'بژاردەی سەبتایتڵی ڤیدیۆکە (بێ سەبتایتڵ / تەنها کوردی سۆرانی / تەنها عەرەبی):' : lang === 'ar' ? 'خيار ترجمة الفيديو (بدون ترجمة / كردي سوراني فقط / عربي فقط):' : 'Video Subtitle Mode (Off / Kurdish Sorani Only / Arabic Only):'}
           </strong>
           <div class="subtitle-toggle-group" style="background:var(--uk-navy-dark);">
             <button class="sub-toggle-btn ${subMode === 'off' ? 'active' : ''}" data-dvd-sub="off">${t('subOff', lang)}</button>
@@ -71,35 +79,23 @@ export function renderSmartboardStudio(root, state, actions) {
           </div>
         </div>
 
-        <!-- Video + Side Synchronized Subtitle Stream in One Window -->
-        <div class="sb-split-window ${subMode !== 'off' ? 'has-motion-pane' : ''}" style="border-radius:18px;overflow:hidden;border:2px solid var(--border-strong);background:#091524;">
+        <!-- Video (with Native WebVTT <track> for Inline + Fullscreen) + Side Synchronized Subtitle Stream -->
+        <div id="dvdSplitWindow" class="sb-split-window ${subMode !== 'off' ? 'has-motion-pane' : ''}" style="border-radius:18px;overflow:hidden;border:2px solid var(--border-strong);background:#091524;">
           <div class="video-cinema-wrap" style="border-radius:0;box-shadow:none;">
-            <video id="officialDvdVideo" controls playsinline preload="metadata" src="${activeDvd.file}"></video>
-            ${subMode !== 'off' ? `
-              <div class="video-sub-overlay" id="dvdSubOverlay">
-                <span class="video-sub-pill" id="dvdSubText">
-                  ${subMode === 'ku' ? activeDvd.cues[0].ku : activeDvd.cues[0].ar}
-                </span>
-              </div>
-            ` : ''}
+            <video id="officialDvdVideo" controls playsinline preload="metadata" crossorigin="anonymous">
+              <source src="${activeDvd.file}" type="video/mp4" />
+              <track id="dvdTrackKu" kind="subtitles" src="${activeDvd.vttKu}" srclang="ckb" label="کوردی سۆرانی" ${subMode === 'ku' ? 'default' : ''} />
+              <track id="dvdTrackAr" kind="subtitles" src="${activeDvd.vttAr}" srclang="ar" label="العربية" ${subMode === 'ar' ? 'default' : ''} />
+            </video>
           </div>
 
-          ${subMode !== 'off' ? `
-            <aside class="sb-motion-pane" style="max-height:430px;">
-              <div class="sb-motion-header">
-                <span>${subMode === 'ku' ? '🎬 ژێرنووسی جوڵاوی ڤیدیۆ (کلیک بکە بۆ بازدان)' : '🎬 ترجمة الفيديو المتزامنة (انقر للانتقال)'}</span>
-                <span class="sb-motion-badge" id="dvdCueCounter">1 / ${activeDvd.cues.length}</span>
-              </div>
-              <div class="sb-motion-list" id="dvdCueList">
-                ${activeDvd.cues.map((c, idx) => `
-                  <div class="sb-motion-line ${idx === 0 ? 'active-cue' : ''}" data-dvd-jump="${c.start}" data-dvd-cue="${idx}">
-                    <div class="sb-motion-en ltr-text" style="font-size:0.84rem;opacity:0.82;">⏱ ${Math.floor(c.start / 60)}:${String(c.start % 60).padStart(2, '0')} — ${c.en}</div>
-                    <div class="sb-motion-tr rtl-text">${subMode === 'ku' ? c.ku : c.ar}</div>
-                  </div>
-                `).join('')}
-              </div>
-            </aside>
-          ` : ''}
+          <aside id="dvdMotionPane" class="sb-motion-pane" style="max-height:440px;${subMode === 'off' ? 'display:none;' : ''}">
+            <div class="sb-motion-header">
+              <span id="dvdMotionTitle">${subMode === 'ar' ? '🎬 ترجمة الفيديو المتزامنة (انقر للانتقال)' : '🎬 ژێرنووسی جوڵاوی ڤیدیۆ (کلیک بکە بۆ بازدان)'}</span>
+              <span class="sb-motion-badge" id="dvdCueCounter">1 / ${activeDvd.cues.length}</span>
+            </div>
+            <div class="sb-motion-list" id="dvdCueList"></div>
+          </aside>
         </div>
 
         <!-- Interactive 5-Question Video Comprehension Test -->
@@ -107,7 +103,7 @@ export function renderSmartboardStudio(root, state, actions) {
           <div style="margin-top:22px;padding-top:18px;border-top:2px solid var(--border);">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
               <h4 style="margin:0;font-size:1.12rem;font-weight:800;color:var(--uk-navy);">
-                📝 ${t('videoQuizTitle', lang)} — ${activeDvd.id.toUpperCase()} (${activeDvd.quiz.length} ${lang === 'ku' ? 'پرسیار' : lang === 'ar' ? 'أسئلة' : 'Questions'})
+                📝 ${t('videoQuizTitle', lang)} — ${activeDvd.label || activeDvd.id.toUpperCase()} (${activeDvd.quiz.length} ${lang === 'ku' ? 'پرسیار' : lang === 'ar' ? 'أسئلة' : 'Questions'})
               </h4>
               <span class="pill pill-gold">+25 XP</span>
             </div>
@@ -154,52 +150,157 @@ export function renderSmartboardStudio(root, state, actions) {
     });
   });
 
-  // Bind DVD selector
+  // Bind DVD 1 / DVD 2 selector
   root.querySelectorAll('[data-dvd-id]').forEach(btn => {
     btn.addEventListener('click', () => actions.setActiveDvd(btn.dataset.dvdId));
   });
 
-  // Bind DVD subtitle toggles
-  root.querySelectorAll('[data-dvd-sub]').forEach(btn => {
-    btn.addEventListener('click', () => actions.setSubtitleMode(btn.dataset.dvdSub));
-  });
-
-  // Live synced subtitles for DVD video (both overlay & side motion list)
+  // Live synced native WebVTT + Side Motion Subtitle Pane for DVD 1 & DVD 2
   const vid = root.querySelector('#officialDvdVideo');
-  const subTextEl = root.querySelector('#dvdSubText');
+  const splitWin = root.querySelector('#dvdSplitWindow');
+  const motionPane = root.querySelector('#dvdMotionPane');
+  const motionTitle = root.querySelector('#dvdMotionTitle');
+  const cueListEl = root.querySelector('#dvdCueList');
   const cueCounter = root.querySelector('#dvdCueCounter');
-  if (vid) {
-    vid.addEventListener('play', () => {
-      barzanSpeech.stop();
-      ambientMusic.stop();
-    });
-    if (subMode !== 'off') {
-      vid.addEventListener('timeupdate', () => {
-        const tSec = vid.currentTime;
-        let idx = activeDvd.cues.findIndex(c => tSec >= c.start && tSec < c.end);
-        if (idx < 0) idx = activeDvd.cues.length - 1;
-        const cue = activeDvd.cues[idx];
-        if (cue && subTextEl) {
-          subTextEl.textContent = subMode === 'ku' ? cue.ku : cue.ar;
+
+  let lastActiveIdx = -1;
+  let updatingTracks = false;
+
+  function renderSideCueList() {
+    if (!cueListEl) return;
+    if (subMode === 'off') {
+      cueListEl.innerHTML = '';
+      return;
+    }
+    cueListEl.innerHTML = activeDvd.cues.map((c, idx) => `
+      <div class="sb-motion-line ${idx === Math.max(0, lastActiveIdx) ? 'active-cue' : ''}" data-dvd-jump="${c.start}" data-dvd-cue="${idx}">
+        <div class="sb-motion-en ltr-text" style="font-size:0.84rem;opacity:0.84;">⏱ ${formatTimeSec(c.start)} — ${c.en}</div>
+        <div class="sb-motion-tr rtl-text">${subMode === 'ku' ? c.ku : c.ar}</div>
+      </div>
+    `).join('');
+
+    cueListEl.querySelectorAll('[data-dvd-jump]').forEach(el => {
+      el.addEventListener('click', () => {
+        if (vid) {
+          vid.currentTime = parseFloat(el.dataset.dvdJump);
+          vid.play().catch(() => {});
         }
-        if (cueCounter) cueCounter.textContent = `${idx + 1} / ${activeDvd.cues.length}`;
-        root.querySelectorAll('[data-dvd-cue]').forEach((el, i) => {
-          el.classList.toggle('active-cue', i === idx);
-          el.classList.toggle('past-cue', i < idx);
-        });
       });
+    });
+  }
+
+  function syncNativeTracks() {
+    if (!vid || !vid.textTracks) return;
+    updatingTracks = true;
+    try {
+      for (let i = 0; i < vid.textTracks.length; i++) {
+        const tr = vid.textTracks[i];
+        if (subMode === 'ku') {
+          tr.mode = tr.language === 'ckb' ? 'showing' : 'disabled';
+        } else if (subMode === 'ar') {
+          tr.mode = tr.language === 'ar' ? 'showing' : 'disabled';
+        } else {
+          tr.mode = 'disabled';
+        }
+      }
+    } finally {
+      setTimeout(() => { updatingTracks = false; }, 50);
     }
   }
 
-  // Click any subtitle line to jump video to that exact second
-  root.querySelectorAll('[data-dvd-jump]').forEach(el => {
-    el.addEventListener('click', () => {
-      if (vid) {
-        vid.currentTime = parseFloat(el.dataset.dvdJump);
-        vid.play().catch(() => {});
+  function highlightCurrentCue(forceScroll = false) {
+    if (!vid || subMode === 'off') return;
+    const tSec = vid.currentTime || 0;
+    let idx = activeDvd.cues.findIndex(c => tSec >= c.start && tSec < c.end);
+    if (idx < 0) {
+      // Find closest preceding cue
+      idx = 0;
+      for (let i = 0; i < activeDvd.cues.length; i++) {
+        if (tSec >= activeDvd.cues[i].start) idx = i;
       }
+    }
+    if (cueCounter) cueCounter.textContent = `${idx + 1} / ${activeDvd.cues.length}`;
+    if (idx !== lastActiveIdx || forceScroll) {
+      lastActiveIdx = idx;
+      const nodes = root.querySelectorAll('[data-dvd-cue]');
+      nodes.forEach((el, i) => {
+        el.classList.toggle('active-cue', i === idx);
+        el.classList.toggle('past-cue', i < idx);
+      });
+      const activeNode = nodes[idx];
+      if (activeNode && cueListEl) {
+        const targetTop = activeNode.offsetTop - cueListEl.offsetTop - 48;
+        cueListEl.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+      }
+    }
+  }
+
+  function applySubtitleModeLive(newMode) {
+    if (!['off', 'ku', 'ar'].includes(newMode)) return;
+    subMode = newMode;
+    state.subtitleMode = newMode;
+    try { localStorage.setItem('rela_verba_sub', newMode); } catch {}
+
+    // Update toggle buttons in place without restarting video playback
+    root.querySelectorAll('[data-dvd-sub]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.dvdSub === newMode);
+    });
+
+    // Update split window layout + side pane
+    if (splitWin) splitWin.classList.toggle('has-motion-pane', newMode !== 'off');
+    if (motionPane) motionPane.style.display = newMode === 'off' ? 'none' : '';
+    if (motionTitle) {
+      motionTitle.textContent = newMode === 'ar'
+        ? '🎬 ترجمة الفيديو المتزامنة (انقر للانتقال)'
+        : '🎬 ژێرنووسی جوڵاوی ڤیدیۆ (کلیک بکە بۆ بازدان)';
+    }
+
+    renderSideCueList();
+    syncNativeTracks();
+    highlightCurrentCue(true);
+  }
+
+  // Initial render of side cues & native WebVTT track state
+  renderSideCueList();
+  syncNativeTracks();
+
+  // Bind DVD subtitle toggles — live switch WITHOUT reloading video!
+  root.querySelectorAll('[data-dvd-sub]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applySubtitleModeLive(btn.dataset.dvdSub);
     });
   });
+
+  if (vid) {
+    vid.addEventListener('loadedmetadata', () => {
+      syncNativeTracks();
+      highlightCurrentCue(false);
+    });
+    vid.addEventListener('play', () => {
+      barzanSpeech.stop();
+      ambientMusic.stop();
+      syncNativeTracks();
+    });
+    vid.addEventListener('timeupdate', () => {
+      highlightCurrentCue(false);
+    });
+    // Also enforce strict mutual exclusivity if student uses native CC menu inside Fullscreen
+    if (vid.textTracks && vid.textTracks.addEventListener) {
+      vid.textTracks.addEventListener('change', () => {
+        if (updatingTracks) return;
+        let activeLang = 'off';
+        for (let i = 0; i < vid.textTracks.length; i++) {
+          if (vid.textTracks[i].mode === 'showing') {
+            activeLang = vid.textTracks[i].language === 'ar' ? 'ar' : 'ku';
+            break;
+          }
+        }
+        if (activeLang !== subMode) {
+          applySubtitleModeLive(activeLang);
+        }
+      });
+    }
+  }
 
   // Bind Video Comprehension Quiz
   root.querySelectorAll('[data-dvd-q]').forEach(btn => {

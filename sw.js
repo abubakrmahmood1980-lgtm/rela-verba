@@ -1,5 +1,5 @@
-// RELA — Offline-First Service Worker v6 (Network-First for App/Manifest, Cache-First for Media)
-const CACHE_NAME = 'rela-v6';
+// RELA — Offline-First Service Worker v7 (Network-First for App/Manifest/VTT, Cache-First for Media)
+const CACHE_NAME = 'rela-v7';
 
 const CORE_ASSETS = [
   './',
@@ -35,6 +35,10 @@ const CORE_ASSETS = [
   './js/data/extraPractice.js',
   './js/data/assessments.js',
   './media-barzan/manifest.json',
+  './media/video/dvd1_ku.vtt',
+  './media/video/dvd1_ar.vtt',
+  './media/video/dvd2_ku.vtt',
+  './media/video/dvd2_ar.vtt',
 ];
 
 self.addEventListener('install', event => {
@@ -60,7 +64,7 @@ self.addEventListener('fetch', event => {
 
   const isAppShell =
     req.mode === 'navigate' ||
-    /\.(html|js|css|json|webmanifest)(\?.*)?$/i.test(url.pathname);
+    /\.(html|js|css|json|webmanifest|vtt)(\?.*)?$/i.test(url.pathname);
 
   if (isAppShell) {
     // NETWORK-FIRST for HTML, JS, CSS & manifest.json so devices ALWAYS get the latest Barzan manifest when online,
