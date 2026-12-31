@@ -5,8 +5,10 @@ import { t } from './i18n.js';
 import { VOCABULARY } from './data/vocabulary.js';
 import { LESSONS } from './data/lessons.js';
 import { barzanSpeech } from './speech.js';
+import { ambientMusic } from './ambientMusic.js';
 
 import { renderDashboard } from './components/dashboard.js';
+import { renderReadingHub } from './components/readingHub.js';
 import { renderCoursebook } from './components/coursebook.js';
 import { renderSmartboardStudio } from './components/videoCinema.js';
 import { renderAudioLab } from './components/audioLab.js';
@@ -32,15 +34,18 @@ const defaultState = {
   collegeIdx: 0,
   xp: 0,
   activeLessonCode: 'Intro',
+  activeReadingCode: '1.12',
   activeSmartboardId: 'listening-intro',
   activeDvdId: 'dvd-1',
-  activeAudioId: '1.1',
-  activeGrammarId: 'g-defining',
+  activeAudioId: null,
+  activeGrammarId: 'g-syntax-core',
   vocabFilter: 'all',
   speakingCategory: 'all',
   activeSpeakingId: 'sp-campus-1',
   flashcardDeck: 'all',
   activeExtraId: 'ep-listening',
+  ambientMusicEnabled: true,
+  lastClickedTile: '',
   completedLessons: [],
   unlockedTranscripts: [],
   bookmarkedVocab: [],
@@ -94,11 +99,32 @@ function showToast(msg) {
 const actions = {
   navigate(route) {
     barzanSpeech.stop();
+    if (route === 'audio' && state.route !== 'audio') {
+      // Entering Audio Lab opens the clean one-click directory screen first
+      state.activeAudioId = null;
+    }
     state.route = route;
     sidebarOpen = false;
     saveState();
     renderApp();
+    ambientMusic.playPageChime(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+  toggleAmbientMusic() {
+    state.ambientMusicEnabled = state.ambientMusicEnabled === false ? true : false;
+    ambientMusic.setEnabled(state.ambientMusicEnabled);
+    saveState();
+    renderApp();
+    if (state.ambientMusicEnabled) ambientMusic.playPageChime(state.route);
+    showToast(state.ambientMusicEnabled ? t('ambientMusicOn', state.lang) : t('ambientMusicOff', state.lang));
+  },
+  setLastClickedTile(id) {
+    state.lastClickedTile = id;
+    saveState();
+  },
+  setActiveReading(code) {
+    state.activeReadingCode = code;
+    saveState();
   },
   setLang(lang) {
     state.lang = lang;
@@ -134,6 +160,7 @@ const actions = {
     sidebarOpen = false;
     saveState();
     renderApp();
+    ambientMusic.playPageChime('coursebook');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   },
   toggleLessonComplete(code) {
@@ -238,6 +265,7 @@ const NAV_GROUPS = [
     labelKey: 'navCore',
     items: [
       { id: 'dashboard', key: 'navDashboard', icon: 'home' },
+      { id: 'reading', key: 'navReading', icon: 'book', badge: 'READ' },
       { id: 'coursebook', key: 'navCoursebook', icon: 'book', badge: '23' },
       { id: 'smartboard', key: 'navSmartboard', icon: 'video', badge: 'HD' },
     ],
@@ -245,8 +273,8 @@ const NAV_GROUPS = [
   {
     labelKey: 'navSkills',
     items: [
-      { id: 'audio', key: 'navAudio', icon: 'headphones', badge: '19' },
-      { id: 'grammar', key: 'navGrammar', icon: 'grammar', badge: '6' },
+      { id: 'audio', key: 'navAudio', icon: 'headphones', badge: '23' },
+      { id: 'grammar', key: 'navGrammar', icon: 'grammar', badge: '7' },
       { id: 'vocabulary', key: 'navVocab', icon: 'vocab', badge: '147' },
       { id: 'speaking', key: 'navSpeaking', icon: 'mic', badge: 'REC' },
     ],
@@ -351,6 +379,7 @@ function renderWelcomeScreen(appEl) {
       state.route = 'dashboard';
       saveState();
       renderApp();
+      ambientMusic.playPageChime('dashboard');
     });
   }
 
@@ -427,8 +456,9 @@ function renderApp() {
               <button class="lang-btn ${lang === 'ku' ? 'active' : ''}" data-set-lang="ku">کوردی</button>
               <button class="lang-btn ${lang === 'ar' ? 'active' : ''}" data-set-lang="ar">عربي</button>
             </div>
+            <button class="icon-btn" id="ambientMusicBtn" title="${state.ambientMusicEnabled !== false ? t('ambientMusicOn', lang) : t('ambientMusicOff', lang)}" style="font-size:1rem;${state.ambientMusicEnabled !== false ? 'border-color:var(--duo-green);color:var(--duo-green-dark);background:var(--duo-green-soft);' : 'opacity:0.55;'}">🎵</button>
             <button class="icon-btn" id="quickDictBtn" title="${t('quickDictionary', lang)}">${icon('search', 18)}</button>
-            <button class="icon-btn" id="fontSizeBtn" title="Font Size" style="font-weight:800;font-size:0.8rem;">Aa</button>
+            <button class="icon-btn" id="fontSizeBtn" title="Font Size" style="font-weight:800;font-size:0.86rem;">Aa</button>
             <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">${state.theme === 'dark' ? icon('sun', 18) : icon('moon', 18)}</button>
           </div>
         </header>
@@ -498,6 +528,7 @@ function renderApp() {
     saveState();
     renderApp();
   });
+  appEl.querySelector('#ambientMusicBtn').addEventListener('click', () => actions.toggleAmbientMusic());
   appEl.querySelector('#fontSizeBtn').addEventListener('click', () => actions.cycleFontSize());
   appEl.querySelector('#quickDictBtn').addEventListener('click', () => actions.openQuickDictionary(''));
 
@@ -510,9 +541,13 @@ function renderApp() {
     renderApp();
   });
 
+  // Sync ambient music preference
+  ambientMusic.setEnabled(state.ambientMusicEnabled !== false);
+
   // Render active page
   switch (state.route) {
     case 'dashboard': renderDashboard(pageRoot, state, actions); break;
+    case 'reading': renderReadingHub(pageRoot, state, actions); break;
     case 'coursebook': renderCoursebook(pageRoot, state, actions); break;
     case 'smartboard': renderSmartboardStudio(pageRoot, state, actions); break;
     case 'audio': renderAudioLab(pageRoot, state, actions); break;

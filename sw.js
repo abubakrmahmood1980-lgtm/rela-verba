@@ -1,5 +1,5 @@
-// RELA — Offline-First Service Worker v5 (Network-First for App/Manifest, Cache-First for Media)
-const CACHE_NAME = 'rela-v5';
+// RELA — Offline-First Service Worker v6 (Network-First for App/Manifest, Cache-First for Media)
+const CACHE_NAME = 'rela-v6';
 
 const CORE_ASSETS = [
   './',
@@ -12,8 +12,10 @@ const CORE_ASSETS = [
   './js/app.js',
   './js/i18n.js',
   './js/speech.js',
+  './js/ambientMusic.js',
   './js/components/logo.js',
   './js/components/dashboard.js',
+  './js/components/readingHub.js',
   './js/components/coursebook.js',
   './js/components/smartboardPlayer.js',
   './js/components/videoCinema.js',

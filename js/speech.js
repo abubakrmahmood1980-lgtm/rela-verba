@@ -1,5 +1,6 @@
 // RELA — Barzan Real Cloned Voice Engine (100% Offline Manifest MP3s + Local Fallback)
 // + Student Voice Recorder (MediaRecorder + Web Speech Recognition + Clarity/Completeness Feedback)
+import { ambientMusic } from './ambientMusic.js';
 
 class BarzanSpeechEngine {
   constructor() {
@@ -63,8 +64,9 @@ class BarzanSpeechEngine {
     this.isSpeaking = false;
   }
 
-  async speak(text, { rate = null, style = null, onStart = null, onEnd = null, onLoading = null } = {}) {
+  async speak(text, { rate = null, style = null, onStart = null, onEnd = null, onLoading = null, onProgress = null, startRatio = null, endRatio = null } = {}) {
     this.stop();
+    ambientMusic.stop();
     const cleanText = String(text || '').trim();
     if (!cleanText) {
       if (onEnd) onEnd();
@@ -112,12 +114,33 @@ class BarzanSpeechEngine {
         this.activeAudio = audio;
         this.isSpeaking = true;
 
+        audio.onloadedmetadata = () => {
+          if (startRatio !== null && audio.duration && isFinite(audio.duration)) {
+            audio.currentTime = Math.max(0, audio.duration * startRatio);
+          }
+        };
         audio.onplay = () => {
           this.isSpeaking = true;
           if (onStart) onStart();
         };
+        audio.ontimeupdate = () => {
+          if (this.activeAudio !== audio) return;
+          if (audio.duration && isFinite(audio.duration)) {
+            if (onProgress) onProgress(audio.currentTime, audio.duration);
+            if (endRatio !== null && audio.currentTime >= audio.duration * Math.min(1, endRatio + 0.015)) {
+              audio.pause();
+              this.isSpeaking = false;
+              this.activeAudio = null;
+              if (onEnd) onEnd();
+              resolve();
+            }
+          }
+        };
         audio.onended = () => {
           if (this.activeAudio !== audio) return;
+          if (onProgress && audio.duration && isFinite(audio.duration)) {
+            onProgress(audio.duration, audio.duration);
+          }
           this.isSpeaking = false;
           this.activeAudio = null;
           if (onEnd) onEnd();

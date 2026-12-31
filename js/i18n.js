@@ -11,6 +11,7 @@ export const UI_STRINGS = {
   navExam: { en: 'Mastery & Exams', ku: 'ڕاهێنان و تاقیکردنەوە', ar: 'التدريب والاختبارات' },
 
   navDashboard: { en: 'Dashboard', ku: 'سەرەکی', ar: 'الرئيسية' },
+  navReading: { en: 'Reading & Read-Aloud', ku: 'خوێندنەوە و ڕاهێنان', ar: 'القراءة والتدرب عليها' },
   navCoursebook: { en: 'Theme 1 Coursebook', ku: 'کتێبی یەکەی ١ (هاوتا)', ar: 'الكتاب المنهجي - الوحدة ١' },
   navSmartboard: { en: 'Smartboard & Videos', ku: 'سمارت بۆرد و ڤیدیۆکان', ar: 'السبورة الذكية والفيديو' },
   navAudio: { en: 'Audio & Listening', ku: 'دەنگ و گوێگرتن', ar: 'الصوتيات والاستماع' },
@@ -61,6 +62,12 @@ export const UI_STRINGS = {
 
   passLabel: { en: 'PASSED (60%+ Required)', ku: 'دەرچوویت (نمرەی دەرچوون ٦٠٪)', ar: 'ناجح (درجة النجاح 60%)' },
   failLabel: { en: 'REVIEW NEEDED (< 60%)', ku: 'پێویستی بە پێداچوونەوەیە (کەمتر لە ٦٠٪)', ar: 'يحتاج مراجعة (أقل من 60%)' },
+  ambientMusicOn: { en: 'Calm Music: ON', ku: 'میوزیکی هێمن: چالاک', ar: 'موسيقى هادئة: مفعّلة' },
+  ambientMusicOff: { en: 'Calm Music: OFF', ku: 'میوزیکی هێمن: بێدەنگ', ar: 'موسيقى هادئة: صامت' },
+  backToTracks: { en: 'Back to All Audio Tracks', ku: 'گەڕانەوە بۆ هەموو تۆمارە دەنگییەکان', ar: 'العودة إلى جميع المسارات الصوتية' },
+  videoQuizTitle: { en: 'Video Comprehension Test', ku: 'تاقیکردنەوەی تێگەیشتن لە ڤیدیۆکە', ar: 'اختبار الفهم للفيديو' },
+  readingModeListen: { en: 'Listen & Follow (Barzan)', ku: 'گوێبگرە و شوێنی بکەوە (دەنگی بارزان)', ar: 'استمع وتابع (صوت بارزان)' },
+  readingModePractice: { en: 'Read Aloud & Check My Reading', ku: 'بە دەنگی بەرز بخوێنەرەوە و هەڵسەنگاندن وەربگرە', ar: 'اقرأ بصوت عالٍ واحصل على تقييم' },
   colleges: {
     en: [
       'College of Engineering', 'College of Science', 'College of Languages',

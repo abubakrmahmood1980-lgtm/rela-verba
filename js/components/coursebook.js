@@ -251,13 +251,16 @@ export function renderCoursebook(root, state, actions) {
                 <h3 style="margin:8px 0 4px;font-size:1.35rem;font-weight:800;color:var(--uk-navy);">${lesson.readingPassage.heading}</h3>
                 <p style="margin:0;font-weight:700;color:var(--text-secondary);">${lesson.readingPassage.subheading}</p>
               </div>
-              <button class="btn btn-sm btn-crimson" id="readArticleBtn">${icon('volume', 14)} Barzan Read Article</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm btn-primary" id="readArticleBtn">${icon('volume', 14)} ${lang === 'ku' ? 'خوێندنەوە (دەنگی بارزان)' : lang === 'ar' ? 'قراءة بصوت بارزان' : 'Barzan Read Article'}</button>
+                <button class="btn btn-sm btn-outline" id="practiceReadingStudioBtn">${icon('mic', 14)} ${lang === 'ku' ? 'ڕاهێنانی خوێندنەوە (بژاردەی فێربوون)' : lang === 'ar' ? 'تدرّب على القراءة بصوتك' : 'Practice Reading Aloud'}</button>
+              </div>
             </div>
             <div class="ltr-text" style="display:flex;flex-direction:column;gap:14px;">
               ${lesson.readingPassage.sections.map(sec => `
                 <div style="padding:14px 16px;background:var(--bg);border-radius:12px;">
-                  <strong style="display:block;color:var(--uk-red);margin-bottom:6px;">${sec.num}. ${sec.title}</strong>
-                  <p style="margin:0;line-height:1.78;">${highlightGlossaryWords(sec.body)}</p>
+                  <strong style="display:block;color:var(--duo-teal);margin-bottom:6px;">${sec.num}. ${sec.title}</strong>
+                  <p style="margin:0;line-height:1.85;font-size:1.04rem;">${highlightGlossaryWords(sec.body)}</p>
                 </div>
               `).join('')}
             </div>
@@ -407,12 +410,19 @@ export function renderCoursebook(root, state, actions) {
     });
   });
 
-  // Read Article button
+  // Read Article button & Practice Reading Studio button
   const readArtBtn = root.querySelector('#readArticleBtn');
   if (readArtBtn && lesson.readingPassage) {
     readArtBtn.addEventListener('click', () => {
       const full = lesson.readingPassage.heading + '. ' + lesson.readingPassage.sections.map(s => s.title + ' ' + s.body).join(' ');
       barzanSpeech.speak(full);
+    });
+  }
+  const pracReadBtn = root.querySelector('#practiceReadingStudioBtn');
+  if (pracReadBtn && lesson.readingPassage) {
+    pracReadBtn.addEventListener('click', () => {
+      actions.setActiveReading(lesson.code);
+      actions.navigate('reading');
     });
   }
 
